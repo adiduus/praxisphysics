@@ -61,9 +61,10 @@ export const bodies = {
       </p>
       <p>
         The way to find one is to measure something whose value you know exactly. Zero a
-        stopwatch against the bench. Put a scale's zero against the pivot of a pendulum and see
-        whether the two line up. If they do not, the offset is a real fact about the apparatus and
-        it belongs in your write-up, not something to quietly ignore.
+        stopwatch against the bench. Close a caliper's jaws and see whether it reads zero. If it
+        does not, the offset is a real fact about the apparatus and it belongs in your write-up,
+        not something to quietly ignore. Check, even when you expect nothing: an instrument with
+        no zero error passes the check, and that is a result too.
       </p>
       <p>
         Whether it matters downstream is a separate question, and often a nice one: a zero error in

@@ -22,15 +22,12 @@ const MAX_LENGTH_M = 0.5;
 const DEFAULT_LENGTH_M = 0.35;
 const DRAG_CAP_RAD = (DRAG_CAP_DEG * Math.PI) / 180;
 
-// A real scale's printed "0" doesn't start exactly at its physical top —
-// there's a small blank margin. Session-seeded so it's a fixed, unstated
-// systematic (not a random per-reading fudge), and geometric/visible
-// rather than a numeric offset baked into a digital readout.
-const PRINT_MARGIN_MIN_M = 0.001;
-const PRINT_MARGIN_MAX_M = 0.002;
-
-// Same idea for the angle plate: its printed scale sits at a small fixed
-// angular offset from true vertical. A magnitude range with a separate sign
+// The angle plate's printed scale sits at a small fixed angular offset
+// from true vertical: session-seeded, so it's a fixed, unstated systematic
+// (not a random per-reading fudge), and geometric/visible rather than a
+// numeric offset baked into a digital readout. (The vertical scale has no
+// such offset: its printed 0 is level with the pivot — lib/pendulum/
+// scene.js, and docs/conventions.md's list of instrument zeros.) A magnitude range with a separate sign
 // (rather than one uniform draw across zero) so it's never negligibly
 // small — the string hanging at rest never quite sits on 0°, which a
 // careful student reading through the lens can catch.
@@ -62,7 +59,6 @@ export default function PendulumLab({ dataTable, experimentId = 'pendulum', part
   const [open, setOpen] = useState({}); // every tool off by default — empty bench
 
   const photogateRef = useRef({ ...PHOTOGATE_DEFAULT });
-  const printMarginRef = useRef((PRINT_MARGIN_MIN_M + PRINT_MARGIN_MAX_M) / 2);
   const plateOffsetRef = useRef(0);
   const lensRef = useRef({ active: false, clientX: 0, clientY: 0, worldX: 0, worldY: 0, pxPerM: 1 });
   const sceneStateRef = useRef({});
@@ -73,7 +69,6 @@ export default function PendulumLab({ dataTable, experimentId = 'pendulum', part
   const frameRef = useRef(null);
 
   useEffect(() => {
-    printMarginRef.current = sessionUniform('scale-print-margin-m', PRINT_MARGIN_MIN_M, PRINT_MARGIN_MAX_M);
     const sign = sessionRandom('angle-plate-offset-sign') < 0.5 ? -1 : 1;
     plateOffsetRef.current =
       sign * sessionUniform('angle-plate-offset-rad', PLATE_OFFSET_MIN_RAD, PLATE_OFFSET_MAX_RAD);
@@ -224,7 +219,6 @@ export default function PendulumLab({ dataTable, experimentId = 'pendulum', part
             bobRadius={BOB_RADIUS_M}
             dragCapRad={DRAG_CAP_RAD}
             photogateRef={photogateRef}
-            printMarginRef={printMarginRef}
             plateOffsetRef={plateOffsetRef}
             visible={visible}
             lensRef={lensRef}

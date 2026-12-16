@@ -62,6 +62,7 @@ export const microwaveParts = [
     key: 'parta',
     label: 'PART A',
     tag: 'PART A',
+    experiment: 'Microwave Optics',
     title: 'Reflection from a slab',
     body: (
       <p>
@@ -133,6 +134,7 @@ export const microwaveParts = [
     key: 'partb',
     label: 'PART B',
     tag: 'PART B',
+    experiment: 'Microwave Optics',
     title: 'Frustrated total internal reflection',
     body: (
       <p>

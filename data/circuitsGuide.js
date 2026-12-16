@@ -12,6 +12,7 @@ export const circuitsParts = [
     key: 'parta',
     label: 'PART A',
     tag: 'PART A',
+    experiment: 'RC Circuits',
     title: 'Measure a capacitance from an RC decay',
     body: (
       <p>
@@ -36,6 +37,7 @@ export const circuitsParts = [
     key: 'partb',
     label: 'PART B',
     tag: 'PART B',
+    experiment: 'RC Circuits',
     title: 'A capacitor too fast to follow',
     body: (
       <>

@@ -56,6 +56,7 @@ export const pendulumParts = [
     key: 'parta',
     label: 'PART A',
     tag: 'PART A',
+    experiment: 'Pendulum',
     title: 'Measure g from a pendulum',
     body: (
       <p>
@@ -115,6 +116,7 @@ export const pendulumParts = [
     key: 'partb',
     label: 'PART B',
     tag: 'PART B',
+    experiment: 'Pendulum',
     title: 'The period at large amplitudes',
     body: (
       <p>

@@ -56,6 +56,8 @@ app/
                           column's width (952px)
   simulations/microwave/ the microwave optics experiment (MicrowaveExperiment), listed under
                           'waves-optics' in data/simulations.js
+  simulations/disk/      Experiment 1's glass disk (DiskExperiment), listed under
+                          'waves-optics' in data/simulations.js
   guide/                 long-form practical-skills guide: page.js is the contents,
                           [slug]/ one page per section (outline from data/guide.js, prose
                           from content/guide/<slug>.js). layout.js loads Plex Sans italic
@@ -71,13 +73,14 @@ components/
   Fig.js                  numbered, captioned figure for guide prose (distinct from
                           Figures.js's card drawings)
   FieldBackground.js     fixed-canvas cursor "charge field" that warps the page's grid lines
-  DiffractionGrating.js  the hero simulation — canonical example for how a sim is built
+  DiffractionGrating.js  the original canvas demo (not in the catalogue) — canonical
+                          example for how a sim is built
   Figures.js             small inline-SVG line drawings used on the category cards
   ExperimentWorkspace.js  reusable lab shell (generalized from the pendulum's original
                           workspace): tabs on narrow screens, a two-column split with
                           draggable divider on wide ones (see the min-width breakpoint in
                           globals.css), plus a part pill switch at the top of the left
-                          column. Takes `experimentId`, a two-element `parts` array (problem
+                          column. Takes `experimentId`, a one- or two-element `parts` array (problem
                           statement/formulae/task/answer/hints/notes per part — see
                           data/pendulumGuide.js for the shape), a `Bench` component to
                           render in the right panel (given `dataTable`, `experimentId` and
@@ -94,7 +97,7 @@ components/
                           Holds one useDataTable/usePlotConfig instance per part (both
                           always mounted, so both parts' data stay live and independently
                           saved regardless of which is on screen — only two parts are
-                          supported, one named hook-call site each) and hands the active
+                          supported, one named hook-call site each; with a single part the unused site gets a private key and is never rendered, and the part pill switch is hidden) and hands the active
                           part's down to DataTable/Plot; `Bench` is the one thing that
                           doesn't change with part. CSS classes keep their original
                           "pendulum-" prefix (shared presentational styles, not
@@ -103,7 +106,17 @@ components/
                           plain data definition it's given — no method; owns no content of
                           its own. A `task` (pendulum Part A's A1–A3) says what to produce,
                           never how; `answer` adds an AnswerBox under it. A part's
-                          `equipment` (a sentence) renders under its own heading before the task
+                          `equipment` (a sentence) renders under its own heading before the
+                          task. `experiment` is the main title (Pendulum, Microwave Optics,
+                          …) and is the same across a part switch; `title` is the part's own
+                          focus, a smaller line beneath it. The introduction is `body`, plus
+                          an optional `context` block (a paragraph or two and an optional
+                          external link) for background; both render under an explicit
+                          INTRODUCTION heading at the top of the pane. Method content does
+                          not live here — it belongs in the guide (see content/guide/
+                          worked-examples.js)
+  GuideSlot.js            a visible, captioned SCREENSHOT SLOT placeholder for a drawing
+                          still to come; used by the worked examples' method subsections
   AnswerBox.js            commit-once value ± uncertainty answer; after commit, reveals the
                           simulation's true value and states flatly whether the interval
                           contains it — coverage only, never closeness or praise. A spec with
@@ -281,6 +294,47 @@ components/
                           its amplitude. A reading is taken on any change and on READ. The
                           gap adjuster (GAP, Part B, prisms on) is a bare slider: no value,
                           not even for a screen reader; the caliper measures the gap
+  DiskExperiment.js / DiskBench.js / DiskLens.js
+                          the glass disk experiment: ExperimentWorkspace with QuickEntry and
+                          the parts from app/simulations/disk/page.js, as the microwave's.
+                          DiskBench owns the beam's height above the disk's centre in cm,
+                          the encounter order (N = 3, 4, 5) and whether the disk is in its
+                          ring; one apparatus for both parts, so a part switch doesn't
+                          remount it. Its pinned canvas is drawn by lib/disk/diskScene.js:
+                          the disk and its ring are fixed at the centre and the laser rides
+                          a vertical stage at their left, so dragging the laser (or the
+                          arrow keys) sets the offset, which is never shown as an angle.
+                          DiskLens is the press-and-hold magnifier, a floating
+                          `position:fixed` overlay that draws the same scene at a larger
+                          scale. The Remote Screen is the only instrument panel: it is placed
+                          from the menu, brings itself under the pinned apparatus, and
+                          collapses the how-to strip. It reads the
+                          selected encounter's deviation only on READ, through createScreen;
+                          nothing is logged and the table is QuickEntry's
+  RemoteScreen.js
+                          the disk bench's instrument panel: the remote screen's reading
+                          and READ. The stage has no panel; it is the canvas drag and the
+                          arrow keys. Device notes in data/diskDevices.js.
+  MeasuringTape.js        the dispersion bench's instrument panel: the tape's reading and
+                          READ, in the RemoteScreen shape. One distance, blind to the
+                          experiment; the bench hands it the length already through
+                          lib/prism/instruments.mjs's createTape (0.1 cm). Device note in
+                          data/prismDevices.js
+  PrismExperiment.js / PrismBench.js / PrismLens.js
+                          the dispersion experiment: ExperimentWorkspace in its single-part
+                          mode, with QuickEntry and the part from data/prismGuide.js.
+                          PrismBench owns the table's rotation (never shown as an angle),
+                          the selected mercury line and whether the prism is mounted.
+                          The whole left half of the canvas is the table's grab zone, at
+                          0.12 deg a drag pixel, so the turn-back flat can be swept by
+                          hand; the arrow keys step 0.25 deg, or 0.05 deg with Shift. A
+                          press-and-hold anywhere raises PrismLens, a floating magnifier
+                          that draws lib/prism/prismScene.js at a larger scale with
+                          `detail` set, and dragging while it is raised moves it across
+                          the whole bench. The Measuring Tape is the only panel; it also
+                          prints its graduation on the bench itself, from the table's axis
+                          to the screen plane. The bench's own note covers the prism and
+                          the screen (data/prismDevices.js)
   CircuitBench.js         the circuit-building bench: owns board state (placed components,
                           undo history, armed inventory item) and lib/circuits/
                           useCircuitPhysics's continuous solve loop; renders CircuitCanvas,
@@ -340,8 +394,9 @@ data/
                           don't rename one without updating its links. Kept free of prose so
                           a client component can import guideHref cheaply. A subsection's
                           optional `group` labels a run of them (the worked examples, by
-                          experiment); the page prints the label where it changes, in the
-                          sidebar and the body, without renumbering or moving an anchor
+                          experiment, then the four method stages); the page prints the label
+                          where it changes, in the sidebar and the body, without renumbering
+                          or moving an anchor
 content/guide/            the guide's prose, one file per section: `intro` + `bodies` keyed by
                           data/guide.js's subsection ids (missing key → "Not written yet."
                           stub). Authoring conventions in content/guide/README.md.
@@ -368,6 +423,27 @@ content/guide/            the guide's prose, one file per section: `intro` + `bo
   microwaveDevices.js     microwaveDevices: each instrument's note, device only, plain
                           strings, so the bench can import them without the guide's KaTeX
                           (microwaveGuide.js re-exports it)
+  diskGuide.js            diskParts[] — Experiment 1's two parts, same shape and JSX-content
+                          caveat as pendulumGuide.js, plus diskSymbols for the table's
+                          symbol bar. True value from lib/disk/model.mjs. The task fixes
+                          N and Part A's range, and asks for a scan around Part B's
+                          minimum, but not the step, count, plot axes, scan window, the
+                          rim's zero, or what the rim spots are for. Part A's worked
+                          solution is the guide's 'hidden-zero' example (Part B's is
+                          drafted but not inserted), so the footer links the worked
+                          examples and error analysis
+  diskDevices.js          diskDevices: each disk-bench instrument's note, device only, plain
+                          strings, so the bench can import them without the guide's KaTeX
+  prismGuide.js           prismParts[] — Experiment 2's single part, same shape and
+                          JSX-content caveat as pendulumGuide.js, plus prismSymbols. True
+                          values from lib/prism/model.mjs. The part carries `context` for
+                          its background paragraph and external link; the method scaffold
+                          (Measurement, Data, Plotting, Data Analysis) lives in the guide's
+                          worked examples, not here. The method text does not say the
+                          screen's zero is offset or that removing the prism finds it
+  prismDevices.js         prismDevices: the prism/table, screen and tape notes, device
+                          only, plain strings, so the bench can import them without the
+                          guide's KaTeX
   circuitsGuide.js        circuitsParts[] — same shape and same JSX-content caveat as
                           pendulumGuide.js, imported by CircuitsExperiment.js. Part A/B share
                           one circuit built up across both — see the "Circuit bench" note
@@ -395,10 +471,59 @@ lib/
                           come from rng.js and can be overridden, for the verify script.
                           The goniometer has no printed-zero offset: it doesn't cancel
                           in n (docs/microwave-bench.md)
+  disk/model.mjs          Experiment 1's glass disk ground truth (docs/optics-plan.md):
+                          n = 1.62, R = 6 cm; Snell, IPhO's deviation 2α + (N−1)(180 − 2β),
+                          the minimum (N−1)cos α = n cos β, n from β alone, the rim
+                          impact points and the internal reflectance that dims them.
+                          Rendered by lib/disk/diskScene.js. Verified by
+                          scripts/disk-verify.mjs
+  disk/instruments.mjs    the rim scale (1° divisions read to 0.5°, session zero 0.5°–1°
+                          either sign, keyed 'disk-rim-zero-*') and the remote screen
+                          (deviation to 0.5°, so ±0.25°, no zero)
+  disk/diskScene.js       pure canvas drawing for DiskBench.js and DiskLens.js, in world
+                          centimetres with the origin at the disk's centre: the fixed
+                          glass disk and its graduated ring printed through the session
+                          zero, the laser on its vertical stage at the left, the internal
+                          chords and all seven impact spots, the exit beam run straight to
+                          the canvas edge with a soft fade, and the stubs of the encounters
+                          the bench is not following. DiskLens calls it at a larger scale
+                          with `view.detail` (the caliper's one-function-two-scales pattern)
+  prism/model.mjs         Experiment 2's ground truth (docs/optics-plan.md): Cauchy
+                          A_c/B_c, the four mercury lines, Snell at both faces, deviation,
+                          incidence at minimum, index from minimum deviation, the TIR
+                          window and h = L tan δ. Verified by scripts/prism-verify.mjs
+  prism/instruments.mjs   the screen's session zero h0 (1.5–4.0 cm, keyed
+                          'prism-screen-zero'), the ruled screen (0.1 cm) and the tape
+                          (L 85–112 cm, 0.1 cm). Both quantizers can be overridden, for
+                          the verify script
+  prism/prismScene.js     pure canvas drawing for PrismBench.js and PrismLens.js, in world
+                          centimetres with the table's axis at the origin: the ungraduated
+                          rotating table, the 60° prism, the mercury lamp and collimator,
+                          the ruled screen at the session's L, the four dispersed beams
+                          (one sharp, three soft), the undeviated reference with the prism
+                          removed, and the TIR badge, plus - when the tape panel is out -
+                          a graduated tape from the table's axis to the screen plane.
+                          PrismLens calls it at a larger scale with `view.detail`
   microwave/goniometerScene.js
                           pure canvas drawing for Goniometer.js, in units of the circle's
                           radius; directions are true angles from the source arm (0, left)
                           through the top (90) to straight through (180)
+  crystallography/model.mjs
+                          the 1D crystal (a grating) bench's ground truth: a = 25.0 µm,
+                          b = 7.2 µm, λ = 630.0 nm; a sin θ_h = h λ, x_h = x0 + L tan θ_h,
+                          the Fraunhofer envelope I(h) = I0 sinc²(π h b/a) and the sinc
+                          inverse that turns I1/I0 into a/b. a/b = 3.4722… is not an
+                          integer, so no order is exactly missing. Verified by
+                          scripts/crystallography-verify.mjs
+  crystallography/instruments.mjs
+                          the 1 mm graph-paper screen (session beam centre 1.5–3.5 cm
+                          either side of the printed origin, keyed
+                          'crystallography-centre-*'), the 0.1 cm tape (L 50–80 cm, keyed
+                          'crystallography-screen-distance'), the photodiode meter
+                          (120 nA at I = 1, 0.1 nA display, session dark current 2–8 nA
+                          keyed 'crystallography-dark-current') and the slide toggle. The
+                          screen's beam centre is not an instrument zero: it is where the
+                          undeviated beam lands, read with the slide out
   instruments/rng.js      session-seeded PRNG for instrument zero-offsets (sessionStorage-
                           backed seed, deterministic per key — stable across reloads)
   instruments/reading.js  quantize(value, resolution) — shared by every instrument
@@ -656,6 +781,34 @@ no Playwright dependency. Options: `--sizes` (comma-separated, e.g.
   `scripts/audit-output/layout-audit-microwave.json`, baseline
   `scripts/layout-audit.microwave.baseline.json`. The default run covers
   the three pages above and keeps its own baseline.
+- `layout-audit.mjs --pages disk` takes the glass disk
+  (`/simulations/disk`, seed 24002, so the rim's session zero is +0.65° every
+  run) through its one panel: the disk's note and the panel's note on screen
+  and clear of the apparatus; the remote screen's READ at the load position;
+  a drag of the laser and four arrow keys; READ at N = 3, 4 and 5; a
+  press-and-hold on the entry rim that raises the magnifier, moves it with the
+  pointer and releases it; the stage set to 0.000 by drag and keys and the disk
+  lifted out for the zero check (the undeviated beam, and READ disabled); then
+  back to the working angle with a reading for the screenshots. It records
+  whether the panel, menu and canvas sit under the pinned region without a
+  scroll at each size, and whether the panel can be scrolled into view. JSON to
+  `scripts/audit-output/layout-audit-disk.json`, baseline
+  `scripts/layout-audit.disk.baseline.json`.
+- `layout-audit.mjs --pages prism` takes the dispersion bench
+  (`/simulations/prism`, seed 27001, so the screen's zero and the tape's L are
+  the same every run) through its one panel: the prism's note and the tape's
+  note on screen and clear of the apparatus; the tape's READ; each mercury line
+  selected and its screen reading recorded; the table turned by keys (a
+  quarter-degree step, a 0.05° Shift step) and by a drag; the TIR state past the
+  critical window; the turn-back, with the reading flat either side of it; the
+  prism lifted out (undeviated reference, no line readings); the tape panel out
+  with its graduation drawn on the bench; a press-and-hold anywhere that raises
+  the magnifier, moves it and releases it;
+  then the turn-back frame for the screenshots. It records whether the panel,
+  menu and canvas sit under the pinned region without a scroll at each size,
+  and whether the panel can be scrolled into view. JSON to
+  `scripts/audit-output/layout-audit-prism.json`, baseline
+  `scripts/layout-audit.prism.baseline.json`.
 - `walkthrough-audit.mjs` (default the same five sizes) takes the pendulum's
   GUIDED walkthrough end to end, doing each step's action as a student would,
   with the how-to strip up and dismissed: every coach mark on screen and clear
@@ -709,7 +862,14 @@ by hand.
   (`content/guide/figures/MicrowavePartB.js`) are drawn from that seed's
   output. Every line in them is drawn with `scripts/lib/lines.mjs` —
   best, steepest and shallowest lines through every error bar, never a
-  regression. Regenerate from the scripts; never hand-edit the numbers.
+  regression. The disk examples come from `scripts/disk-verify.mjs`: Part A
+  (`hidden-zero`) from check 11 at seed 24001 and a rim zero of +0.65°, with
+  its corner figures from check 8 and its sampling spread from check 9; Part B
+  (`minimum-window`) from check 12, the same session's Part B draws (seed
+  24002) at the same rim zero, with its session-to-session spread and ±20°
+  comparison from check 4. Fig. 5.5
+  (`content/guide/figures/DiskScan.js`) is drawn from check 12's coarse and
+  fine readings. Regenerate from the scripts; never hand-edit the numbers.
 - **The simulations' true values.** The pendulum's g is `G` in
   `lib/pendulum/model.mjs` (9.787 m s⁻², a plausible local value, not the
   textbook 9.81). Part B's α = 1/4 and β = 9/64 are the true series
@@ -722,7 +882,9 @@ by hand.
   exact AGM period), and `scripts/circuits-verify.mjs`,
   `circuits-nonlinear-verify.mjs`, `circuits-inductor-verify.mjs`,
   `circuits-capture-verify.mjs` and `circuits-generator-verify.mjs` for the
-  circuit solver. Plain Node: `node scripts/<name>.mjs`.
+  circuit solver, `microwave-verify.mjs`, and `disk-verify.mjs` for
+  Experiment 1's disk, `crystallography-verify.mjs` for the 1D crystal.
+  Plain Node: `node scripts/<name>.mjs`.
 - **A verify script must model the same procedure the task asks for and the
   worked example teaches.** `microwave-verify.mjs` subtracted `gon.read(0)`,
   a zero check the worked example never makes. It passed every check while
@@ -731,9 +893,34 @@ by hand.
   verifies nothing. Where a script checks only physics (an integrator
   against the exact period, the solver against an analytic decay), say so
   in its header. Then nobody reads it as proof that the task is soluble.
-- **Instrument systematics** (the scale's print margin, the angle plate's
-  offset, the caliper's jaw zero, the multimeter's dark current) are session-seeded through `lib/instruments/rng.js` — fixed for a
-  session, never hard-coded.
+- **A bound on a fixed unknown is added to the uncertainty, not combined with
+  it in quadrature.** The disk rim's half-degree leftover survives the zero
+  check and is a limit on a fixed unknown, not a standard uncertainty of a
+  random one: `scripts/disk-verify.mjs` check 8 adds it to the fit error and
+  judges it at the bound, with the residual pinned at 0.25°, because the
+  residual is uniform on ±0.25° rather than Gaussian and a coverage fraction
+  describes typical behaviour only. Quadrature everywhere else in the guide;
+  this is the one place it is the wrong tool.
+- **Instrument systematics** (the angle plate's offset, the disk's rim
+  zero, the caliper's jaw zero, the multimeter's dark current) are session-seeded through
+  `lib/instruments/rng.js` — fixed for a session, never hard-coded.
+- **Which instruments carry a session zero.** A zero error goes on an
+  instrument only where the student can find it with a check the guide
+  teaches, and where an answer either survives it or the check is part of
+  the task. Otherwise it is a trap no procedure gets out of. Keep this list
+  and the guide in step: content/guide/measurement.js tells students to
+  check zeros, and an instrument it names must have one to find.
+
+  | instrument | session zero | why |
+  | --- | --- | --- |
+  | pendulum angle plate | yes, 0.3°–1°, random sign (`angle-plate-offset-*`, PendulumLab.js) | visible through the lens with the string hanging at rest |
+  | vernier caliper | yes, ±0.01 cm (`caliper-zero`, lib/instruments/caliper.mjs) | the closed-jaw check; the guide's example of finding a zero |
+  | multimeter (microwave) | dark current, not a zero offset (lib/microwave/instruments.mjs) | measured by blocking the beam, as the worked example does |
+  | photodiode meter (crystallography) | dark current, not a zero offset (lib/crystallography/instruments.mjs) | measured with the laser blocked, and it must be subtracted from both peaks or the sinc ratio and so a/b go high |
+  | pendulum vertical scale | no — removed; printed 0 level with the pivot (lib/pendulum/scene.js) | it would cancel in Part A's gradient and Part B never reads the scale, but the Part A worked example is generated without it and explains its intercept as a timing; the guide no longer tells students to look for one |
+  | disk rim scale (Experiment 1) | yes, 0.5°–1°, random sign (`disk-rim-zero-*`, lib/disk/instruments.mjs) | found by reading the undeviated beam with no disk mounted, which nothing asks for; Part A's gradient carries it and Part B, using only differences, doesn't, so the two disagree by 2σ or more in essentially every session (scripts/disk-verify.mjs, checks 5–7). Never under 0.5°: at −0.3° 29% of sessions fall short; the ±0.25° the check itself leaves is a bound, so Part A quotes it added to the fit error, not in quadrature (check 8; check 9 reports how the total moves with the student's sampling) |
+  | goniometer | no — removed (docs/microwave-bench.md) | it does not cancel in n |
+  | metre rule | no, never had one (lib/instruments/rule.mjs) | 0 at the end |
 - **Layout numbers** come from the audits above, against their baselines.
 
 ## Notes

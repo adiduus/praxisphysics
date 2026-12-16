@@ -24,23 +24,23 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 861,
+     "bottom": 928,
      "left": 29,
      "right": 841,
-     "h": 672,
+     "h": 739,
      "w": 812
     },
     "task": {
-     "top": 492,
-     "bottom": 608,
+     "top": 560,
+     "bottom": 675,
      "left": 55,
      "right": 815,
      "h": 116,
      "w": 760
     },
     "answer": {
-     "top": 624,
-     "bottom": 730,
+     "top": 691,
+     "bottom": 797,
      "left": 55,
      "right": 815,
      "h": 106,
@@ -136,23 +136,23 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 861,
+     "bottom": 928,
      "left": 29,
      "right": 841,
-     "h": 672,
+     "h": 739,
      "w": 812
     },
     "task": {
-     "top": 492,
-     "bottom": 608,
+     "top": 560,
+     "bottom": 675,
      "left": 55,
      "right": 815,
      "h": 116,
      "w": 760
     },
     "answer": {
-     "top": 624,
-     "bottom": 730,
+     "top": 691,
+     "bottom": 797,
      "left": 55,
      "right": 815,
      "h": 106,
@@ -255,23 +255,23 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 861,
+     "bottom": 928,
      "left": 29,
      "right": 841,
-     "h": 672,
+     "h": 739,
      "w": 812
     },
     "task": {
-     "top": 492,
-     "bottom": 608,
+     "top": 560,
+     "bottom": 675,
      "left": 55,
      "right": 815,
      "h": 116,
      "w": 760
     },
     "answer": {
-     "top": 624,
-     "bottom": 730,
+     "top": 691,
+     "bottom": 797,
      "left": 55,
      "right": 815,
      "h": 106,
@@ -374,23 +374,23 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 861,
+     "bottom": 928,
      "left": 29,
      "right": 841,
-     "h": 672,
+     "h": 739,
      "w": 812
     },
     "task": {
-     "top": 492,
-     "bottom": 608,
+     "top": 560,
+     "bottom": 675,
      "left": 55,
      "right": 815,
      "h": 116,
      "w": 760
     },
     "answer": {
-     "top": 624,
-     "bottom": 730,
+     "top": 691,
+     "bottom": 797,
      "left": 55,
      "right": 815,
      "h": 106,
@@ -904,10 +904,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 651,
+     "bottom": 718,
      "left": 29,
      "right": 841,
-     "h": 462,
+     "h": 529,
      "w": 812
     },
     "table": {
@@ -1000,10 +1000,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 651,
+     "bottom": 718,
      "left": 29,
      "right": 841,
-     "h": 462,
+     "h": 529,
      "w": 812
     },
     "table": {
@@ -1112,10 +1112,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 651,
+     "bottom": 718,
      "left": 29,
      "right": 841,
-     "h": 462,
+     "h": 529,
      "w": 812
     },
     "table": {
@@ -1507,7 +1507,7 @@
     "scopeDrawn": {
      "w": 606,
      "h": 484,
-     "litPx": 1639
+     "litPx": 1651
     }
    },
    "atFold": {
@@ -1661,7 +1661,7 @@
    "before": {
     "vw": 1440,
     "vh": 900,
-    "docH": 1161,
+    "docH": 1164,
     "header": {
      "top": 0,
      "bottom": 63,
@@ -1672,31 +1672,31 @@
     },
     "workspace": {
      "top": 134,
-     "bottom": 973,
+     "bottom": 977,
      "left": 23,
      "right": 1402,
-     "h": 839,
+     "h": 843,
      "w": 1379
     },
     "problem": {
      "top": 189,
-     "bottom": 909,
+     "bottom": 976,
      "left": 24,
      "right": 629,
-     "h": 719,
+     "h": 787,
      "w": 605
     },
     "task": {
-     "top": 516,
-     "bottom": 632,
+     "top": 583,
+     "bottom": 699,
      "left": 50,
      "right": 603,
      "h": 116,
      "w": 553
     },
     "answer": {
-     "top": 648,
-     "bottom": 754,
+     "top": 715,
+     "bottom": 821,
      "left": 50,
      "right": 603,
      "h": 106,
@@ -1773,7 +1773,7 @@
    "withStopwatch": {
     "vw": 1440,
     "vh": 900,
-    "docH": 1161,
+    "docH": 1164,
     "header": {
      "top": 0,
      "bottom": 63,
@@ -1784,31 +1784,31 @@
     },
     "workspace": {
      "top": 134,
-     "bottom": 973,
+     "bottom": 977,
      "left": 23,
      "right": 1402,
-     "h": 839,
+     "h": 843,
      "w": 1379
     },
     "problem": {
      "top": 189,
-     "bottom": 909,
+     "bottom": 976,
      "left": 24,
      "right": 629,
-     "h": 719,
+     "h": 787,
      "w": 605
     },
     "task": {
-     "top": 516,
-     "bottom": 632,
+     "top": 583,
+     "bottom": 699,
      "left": 50,
      "right": 603,
      "h": 116,
      "w": 553
     },
     "answer": {
-     "top": 648,
-     "bottom": 754,
+     "top": 715,
+     "bottom": 821,
      "left": 50,
      "right": 603,
      "h": 106,
@@ -1892,7 +1892,7 @@
    "active": {
     "vw": 1440,
     "vh": 900,
-    "docH": 1161,
+    "docH": 1164,
     "header": {
      "top": 7,
      "bottom": 70,
@@ -1903,31 +1903,31 @@
     },
     "workspace": {
      "top": 134,
-     "bottom": 973,
+     "bottom": 977,
      "left": 23,
      "right": 1402,
-     "h": 839,
+     "h": 843,
      "w": 1379
     },
     "problem": {
      "top": 189,
-     "bottom": 909,
+     "bottom": 976,
      "left": 24,
      "right": 629,
-     "h": 719,
+     "h": 787,
      "w": 605
     },
     "task": {
-     "top": 516,
-     "bottom": 632,
+     "top": 583,
+     "bottom": 699,
      "left": 50,
      "right": 603,
      "h": 116,
      "w": 553
     },
     "answer": {
-     "top": 648,
-     "bottom": 754,
+     "top": 715,
+     "bottom": 821,
      "left": 50,
      "right": 603,
      "h": 106,
@@ -2011,7 +2011,7 @@
    "withPhotogateToo": {
     "vw": 1440,
     "vh": 900,
-    "docH": 1161,
+    "docH": 1164,
     "header": {
      "top": 0,
      "bottom": 63,
@@ -2022,31 +2022,31 @@
     },
     "workspace": {
      "top": 134,
-     "bottom": 973,
+     "bottom": 977,
      "left": 23,
      "right": 1402,
-     "h": 839,
+     "h": 843,
      "w": 1379
     },
     "problem": {
      "top": 189,
-     "bottom": 909,
+     "bottom": 976,
      "left": 24,
      "right": 629,
-     "h": 719,
+     "h": 787,
      "w": 605
     },
     "task": {
-     "top": 516,
-     "bottom": 632,
+     "top": 583,
+     "bottom": 699,
      "left": 50,
      "right": 603,
      "h": 116,
      "w": 553
     },
     "answer": {
-     "top": 648,
-     "bottom": 754,
+     "top": 715,
+     "bottom": 821,
      "left": 50,
      "right": 603,
      "h": 106,
@@ -2218,7 +2218,7 @@
     ],
     "scroll": {
      "page": 7,
-     "max": 261,
+     "max": 264,
      "col": 0,
      "colMax": 1156
     }
@@ -2245,7 +2245,7 @@
      ],
      "scroll": {
       "page": 71,
-      "max": 261,
+      "max": 264,
       "col": 0,
       "colMax": 1156
      }
@@ -2271,7 +2271,7 @@
      ],
      "scroll": {
       "page": 71,
-      "max": 261,
+      "max": 264,
       "col": 0,
       "colMax": 1156
      }
@@ -2297,7 +2297,7 @@
      ],
      "scroll": {
       "page": 72,
-      "max": 261,
+      "max": 264,
       "col": 1085,
       "colMax": 1156
      }
@@ -2323,7 +2323,7 @@
      ],
      "scroll": {
       "page": 72,
-      "max": 261,
+      "max": 264,
       "col": 1130,
       "colMax": 1156
      }
@@ -2349,7 +2349,7 @@
      ],
      "scroll": {
       "page": 71,
-      "max": 261,
+      "max": 264,
       "col": 0,
       "colMax": 1156
      }
@@ -2380,7 +2380,7 @@
      ],
      "scroll": {
       "page": 72,
-      "max": 261,
+      "max": 264,
       "col": 37,
       "colMax": 1194
      }
@@ -2560,10 +2560,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 720,
+     "bottom": 788,
      "left": 24,
      "right": 629,
-     "h": 531,
+     "h": 598,
      "w": 605
     },
     "table": {
@@ -2656,10 +2656,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 720,
+     "bottom": 788,
      "left": 24,
      "right": 629,
-     "h": 531,
+     "h": 598,
      "w": 605
     },
     "table": {
@@ -2768,10 +2768,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 720,
+     "bottom": 788,
      "left": 24,
      "right": 629,
-     "h": 531,
+     "h": 598,
      "w": 605
     },
     "table": {
@@ -3163,7 +3163,7 @@
     "scopeDrawn": {
      "w": 504,
      "h": 403,
-     "litPx": 1392
+     "litPx": 1368
     }
    },
    "atFold": {
@@ -3317,7 +3317,7 @@
    "before": {
     "vw": 1280,
     "vh": 800,
-    "docH": 1121,
+    "docH": 1188,
     "header": {
      "top": 0,
      "bottom": 63,
@@ -3328,31 +3328,31 @@
     },
     "workspace": {
      "top": 134,
-     "bottom": 934,
+     "bottom": 1001,
      "left": 20,
      "right": 1245,
-     "h": 799,
+     "h": 866,
      "w": 1224
     },
     "problem": {
      "top": 189,
-     "bottom": 933,
+     "bottom": 1000,
      "left": 21,
      "right": 558,
-     "h": 743,
+     "h": 810,
      "w": 537
     },
     "task": {
-     "top": 540,
-     "bottom": 656,
+     "top": 607,
+     "bottom": 723,
      "left": 47,
      "right": 532,
      "h": 116,
      "w": 485
     },
     "answer": {
-     "top": 672,
-     "bottom": 778,
+     "top": 739,
+     "bottom": 845,
      "left": 47,
      "right": 532,
      "h": 106,
@@ -3429,7 +3429,7 @@
    "withStopwatch": {
     "vw": 1280,
     "vh": 800,
-    "docH": 1121,
+    "docH": 1188,
     "header": {
      "top": 0,
      "bottom": 63,
@@ -3440,31 +3440,31 @@
     },
     "workspace": {
      "top": 134,
-     "bottom": 934,
+     "bottom": 1001,
      "left": 20,
      "right": 1245,
-     "h": 799,
+     "h": 866,
      "w": 1224
     },
     "problem": {
      "top": 189,
-     "bottom": 933,
+     "bottom": 1000,
      "left": 21,
      "right": 558,
-     "h": 743,
+     "h": 810,
      "w": 537
     },
     "task": {
-     "top": 540,
-     "bottom": 656,
+     "top": 607,
+     "bottom": 723,
      "left": 47,
      "right": 532,
      "h": 116,
      "w": 485
     },
     "answer": {
-     "top": 672,
-     "bottom": 778,
+     "top": 739,
+     "bottom": 845,
      "left": 47,
      "right": 532,
      "h": 106,
@@ -3548,7 +3548,7 @@
    "active": {
     "vw": 1280,
     "vh": 800,
-    "docH": 1121,
+    "docH": 1188,
     "header": {
      "top": 75,
      "bottom": 138,
@@ -3559,31 +3559,31 @@
     },
     "workspace": {
      "top": 134,
-     "bottom": 934,
+     "bottom": 1001,
      "left": 20,
      "right": 1245,
-     "h": 799,
+     "h": 866,
      "w": 1224
     },
     "problem": {
      "top": 189,
-     "bottom": 933,
+     "bottom": 1000,
      "left": 21,
      "right": 558,
-     "h": 743,
+     "h": 810,
      "w": 537
     },
     "task": {
-     "top": 540,
-     "bottom": 656,
+     "top": 607,
+     "bottom": 723,
      "left": 47,
      "right": 532,
      "h": 116,
      "w": 485
     },
     "answer": {
-     "top": 672,
-     "bottom": 778,
+     "top": 739,
+     "bottom": 845,
      "left": 47,
      "right": 532,
      "h": 106,
@@ -3667,7 +3667,7 @@
    "withPhotogateToo": {
     "vw": 1280,
     "vh": 800,
-    "docH": 1121,
+    "docH": 1188,
     "header": {
      "top": 0,
      "bottom": 63,
@@ -3678,31 +3678,31 @@
     },
     "workspace": {
      "top": 134,
-     "bottom": 934,
+     "bottom": 1001,
      "left": 20,
      "right": 1245,
-     "h": 799,
+     "h": 866,
      "w": 1224
     },
     "problem": {
      "top": 189,
-     "bottom": 933,
+     "bottom": 1000,
      "left": 21,
      "right": 558,
-     "h": 743,
+     "h": 810,
      "w": 537
     },
     "task": {
-     "top": 540,
-     "bottom": 656,
+     "top": 607,
+     "bottom": 723,
      "left": 47,
      "right": 532,
      "h": 116,
      "w": 485
     },
     "answer": {
-     "top": 672,
-     "bottom": 778,
+     "top": 739,
+     "bottom": 845,
      "left": 47,
      "right": 532,
      "h": 106,
@@ -3874,7 +3874,7 @@
     ],
     "scroll": {
      "page": 75,
-     "max": 321,
+     "max": 388,
      "col": 0,
      "colMax": 1190
     }
@@ -3901,7 +3901,7 @@
      ],
      "scroll": {
       "page": 71,
-      "max": 321,
+      "max": 388,
       "col": 0,
       "colMax": 1190
      }
@@ -3927,7 +3927,7 @@
      ],
      "scroll": {
       "page": 72,
-      "max": 321,
+      "max": 388,
       "col": 47,
       "colMax": 1190
      }
@@ -3953,7 +3953,7 @@
      ],
      "scroll": {
       "page": 72,
-      "max": 321,
+      "max": 388,
       "col": 1119,
       "colMax": 1190
      }
@@ -3979,7 +3979,7 @@
      ],
      "scroll": {
       "page": 72,
-      "max": 321,
+      "max": 388,
       "col": 1164,
       "colMax": 1190
      }
@@ -4005,7 +4005,7 @@
      ],
      "scroll": {
       "page": 72,
-      "max": 321,
+      "max": 388,
       "col": 47,
       "colMax": 1190
      }
@@ -4036,7 +4036,7 @@
      ],
      "scroll": {
       "page": 72,
-      "max": 321,
+      "max": 388,
       "col": 67,
       "colMax": 1210
      }
@@ -4216,10 +4216,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 744,
+     "bottom": 811,
      "left": 21,
      "right": 558,
-     "h": 555,
+     "h": 622,
      "w": 537
     },
     "table": {
@@ -4312,10 +4312,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 744,
+     "bottom": 811,
      "left": 21,
      "right": 558,
-     "h": 555,
+     "h": 622,
      "w": 537
     },
     "table": {
@@ -4424,10 +4424,10 @@
     },
     "problem": {
      "top": 189,
-     "bottom": 744,
+     "bottom": 811,
      "left": 21,
      "right": 558,
-     "h": 555,
+     "h": 622,
      "w": 537
     },
     "table": {
@@ -4819,7 +4819,7 @@
     "scopeDrawn": {
      "w": 448,
      "h": 358,
-     "litPx": 1235
+     "litPx": 1213
     }
    },
    "atFold": {
@@ -6396,7 +6396,7 @@
     "scopeDrawn": {
      "w": 628,
      "h": 502,
-     "litPx": 4977
+     "litPx": 4996
     }
    },
    "atFold": {
@@ -7972,7 +7972,7 @@
     "scopeDrawn": {
      "w": 614,
      "h": 491,
-     "litPx": 4915
+     "litPx": 4902
     }
    },
    "atFold": {

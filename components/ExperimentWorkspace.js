@@ -43,14 +43,17 @@ const SPLIT_STEP = 2;
 // re-keyed, so switching parts is just picking which already-loaded
 // instance to hand down — each part's table and plot stay independently
 // live (and independently in localStorage) the whole time, not just while
-// that part is on screen. This only supports exactly two parts (matching
-// every experiment built so far, and the two fixed hook-call sites below) —
-// generalizing further would need the per-part state lifted into a small
-// subcomponent instead of two named hook calls.
+// that part is on screen. This supports one or two parts: the two fixed
+// hook-call sites below are the limit, and with one part the unused second
+// site is given a private key so it neither renders nor shares storage.
+// Generalizing further would need the per-part state lifted into a small
+// subcomponent.
 //
-// `parts` is a two-element array of { key, label, tag, title, body,
-// formulae?, task?, answer?, hints?, credit?, notes?, simulation? } — see
-// data/pendulumGuide.js for the shape. `notes.table` / `notes.plot` (the
+// `parts` is a one- or two-element array of { key, label, tag, experiment,
+// title, body, formulae?, task?, answer?, hints?, credit?, notes?,
+// simulation? } — see data/pendulumGuide.js for the shape. `experiment` is the
+// main title shown in the pane (the same across a part switch); `title` is the
+// part's own focus. `notes.table` / `notes.plot` (the
 // bench explaining its own controls) render directly above the table and
 // the plot, in the data section, not with the problem. `simulation` is
 // free-form content for the simulation section — the apparatus notes that
@@ -80,7 +83,11 @@ const SPLIT_STEP = 2;
 // at the top of the problem pane with `experimentId`, `part` and `showPane` (the
 // pendulum's narrow-screen walkthrough offer).
 export default function ExperimentWorkspace({ experimentId, parts, symbols, Bench, DataTools, ProblemTools }) {
-  const [partA, partB] = parts;
+  const [partA, partBGiven] = parts;
+  const twoParts = parts.length > 1;
+  // The second hook-call site always exists; with one part its key is private
+  // and its definition is never rendered.
+  const partB = partBGiven ?? { ...partA, key: `${partA.key}-unused` };
   const [activeTab, setActiveTab] = useState('problem');
   const [part, setPart] = useState(partA.key);
   const [splitPct, setSplitPct] = useState(SPLIT_DEFAULT);
@@ -165,20 +172,22 @@ export default function ExperimentWorkspace({ experimentId, parts, symbols, Benc
       </div>
 
       <div className="pendulum-col-left">
-        <div className="pendulum-part-switch" role="tablist" aria-label="Lab part">
-          {parts.map((p) => (
-            <button
-              key={p.key}
-              type="button"
-              role="tab"
-              aria-selected={part === p.key}
-              className={part === p.key ? 'active' : ''}
-              onClick={() => setPart(p.key)}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
+        {twoParts && (
+          <div className="pendulum-part-switch" role="tablist" aria-label="Lab part">
+            {parts.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                role="tab"
+                aria-selected={part === p.key}
+                className={part === p.key ? 'active' : ''}
+                onClick={() => setPart(p.key)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="pendulum-pane" data-pane="problem">
           {ProblemTools && <ProblemTools experimentId={experimentId} part={part} showPane={setActiveTab} />}
           <ExperimentGuide key={`${gen}:guide`} def={activeDef} answer={answer} onStartOver={startOver} />

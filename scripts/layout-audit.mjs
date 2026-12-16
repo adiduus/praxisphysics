@@ -1,7 +1,7 @@
 // Layout audit: renders the pendulum (Part A, stopwatch running, pendulum
 // swinging; and its panels placed from a fresh load against the pinned
 // region) and circuits problem 2 (Part A thermistor divider, voltmeter
-// placed, heater on) at four viewport sizes. `--pages caliper` instead
+// placed, heater on) at five viewport sizes. `--pages caliper` instead
 // audits the vernier caliper on its own page (jaws closed, magnifier open,
 // jaws opened under it), against its own baseline,
 // scripts/layout-audit.caliper.baseline.json; `--pages goniometer` audits
@@ -10,10 +10,17 @@
 // `--pages microwave` takes the microwave bench through Part A and Part B
 // (specimens, meter, beam block, caliper on the slab and in the gap, the
 // metre rule against the slab),
-// against scripts/layout-audit.microwave.baseline.json. Saves a viewport screenshot
-// (the fold) and a full-page screenshot of each, and prints element
-// geometry so "what's above the fold" and "can the apparatus and the
-// instrument be seen together" are measured, not eyeballed.
+// against scripts/layout-audit.microwave.baseline.json; `--pages disk` takes
+// the glass disk through its panel, a reading at each order, the stage's drag
+// and keys, and the zero check with the disk lifted out, against
+// scripts/layout-audit.disk.baseline.json; `--pages prism` takes the
+// dispersion bench through its line selector, the table's drag and keys, the
+// turn-back, the TIR state, the prism lifted out, the tape's READ and its
+// printed bench scale, and the magnifier anywhere (over the rule, the tape and
+// the prism), against scripts/layout-audit.prism.baseline.json. Saves a viewport
+// screenshot (the fold) and a full-page screenshot of each, and prints
+// element geometry so "what's above the fold" and "can the apparatus and
+// the instrument be seen together" are measured, not eyeballed.
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -25,7 +32,7 @@ import { mkdtempSync } from 'node:fs';
 // `npm run dev`):
 //   node scripts/layout-audit.mjs [--base http://localhost:3000] [--sizes 1920x1080,1440x900,1280x800,390x844,375x667]
 //        [--out scripts/audit-output/layout] [--json scripts/audit-output/layout-audit.json]
-//        [--edge <path to msedge/chrome>] [--pages pendulum,circuits,builder | caliper | goniometer | microwave]
+//        [--edge <path to msedge/chrome>] [--pages pendulum,circuits,builder | caliper | goniometer | microwave | disk | prism]
 // Drives a headless Chromium (Edge by default on Windows; --edge or
 // $AUDIT_BROWSER for anything else) over the DevTools protocol — no
 // Playwright dependency. Screenshots go to --out, which is gitignored;
@@ -119,6 +126,16 @@ const CALIPER_SEED = 2006;
 // and arm on the canvas.
 const GON_EXTENT = { left: -1.55, right: 1.55, top: -1.55, bottom: 1.06 };
 const GON_FILL = 0.96;
+// The disk's drawing extent half-width (lib/disk/diskScene.js's DISK_EXTENT
+// is symmetric) and fill (components/DiskBench.js), to find the laser and the
+// entry spot on its canvas from world cm.
+const DISK_HALF_CM = 12.1;
+const DISK_FILL = 0.96;
+// The dispersion bench's fixed drawing extent and fill (lib/prism/prismScene.js's
+// PRISM_EXTENT, components/PrismBench.js), to find the table and the screen's
+// slit line on its canvas from world cm.
+const PRISM_EXTENT = { left: -31, right: 132, top: 9.5, bottom: -143 };
+const PRISM_FILL = 0.96;
 // An AnchoredPopover's placement: which side, wholly on screen below the
 // header, and whether it covers the panel (the caliper's by default). `dismiss` presses its
 // first button (a note's GOT IT).
@@ -757,6 +774,544 @@ for (const s of SIZES) {
   if (s.mobile) await clickText('.pendulum-tabs button', 'DATA');
   const quick = await ev(`!!document.querySelector('.quick-strip, .quick-empty')`);
   results[`microwave-${tag}`] = { first: mFirst, hintDismissed: mHint, notes, partA: { empty: aEmpty, scan, threeReads, blocked, magnifier: aMag, ruleMagnifier: aRuleMag, geom: aGeom, reach: aReach }, partB: { empty: bEmpty, gapControl: gapShown, gaps, magnifier: bMag, geom: bGeom }, answers, equipment, quickEntry: quick };
+  }
+
+  if (PAGES.includes('disk')) {
+  // ---------- glass disk, both parts' instruments and the zero check ----------
+  // At the Part B example's seed (24002), so the rim's session zero is the
+  // same on every run and the baseline can carry it; the spots, the screen's
+  // reading and the stage's position are deterministic functions of the
+  // order and the offset.
+  await send('Page.navigate', { url: base + '/simulations/disk' });
+  await sleep(2500);
+  await ev(`(() => { Object.keys(localStorage).filter(k => k.startsWith('praxis:')).forEach(k => localStorage.removeItem(k)); sessionStorage.setItem('praxis:session-seed', '24002'); })()`);
+  await send('Page.reload');
+  await sleep(3500);
+  if (s.mobile) await clickText('.pendulum-tabs button', 'SIMULATION');
+  await sleep(300);
+  const D_SELS = {
+    header: 'header', workspace: '.pendulum-workspace', pinned: '.disk-frame',
+    canvas: '.disk-canvas', controls: '.disk-controls', hint: '.bench-hint',
+    menu: '.instrument-menu', screen: '.instrument.disk-screen',
+    screenRead: '.instrument.disk-screen .instrument-read',
+  };
+  const HINT = `document.querySelector('.bench-hint') ? 'strip' : document.querySelector('.bench-hint-reopen') ? 'collapsed to ?' : 'none'`;
+  const dFirst = await ev(GEOM(D_SELS));
+  const diskHintBefore = await ev(HINT);
+  const dHint = await dismissHint();
+  await sleep(400);
+  const dNote = await dismissNote(); // the disk's own note, waiting for the strip
+  await sleep(200);
+  const dNoNote = await ev(GEOM(D_SELS));
+  const CLEAR = (sel) => `(() => {
+    const e = ${sel}; if (!e) return null;
+    const r = e.getBoundingClientRect();
+    const head = document.querySelector('header').getBoundingClientRect().bottom;
+    const pin = document.querySelector('.disk-frame').getBoundingClientRect();
+    return { at: [Math.round(r.top), Math.round(r.bottom)], pinned: [Math.round(pin.top), Math.round(pin.bottom)], clear: r.top >= pin.bottom - 0.5 && r.top >= head - 0.5 && r.bottom <= innerHeight + 0.5 };
+  })()`;
+  // `|| 0` because Chrome reports -0 (the stage's zero after a drag) as an
+  // unserializable value, which arrives as undefined rather than a number.
+  const offsetNow = () => ev(`Number(document.querySelector('.disk-canvas').dataset.offset) || 0`);
+  const readNow = () => ev(`(() => {
+    const e = document.querySelector('.instrument.disk-screen .instrument-read');
+    if (!e) return null;
+    const head = e.firstChild && e.firstChild.textContent ? e.firstChild.textContent.trim() : '';
+    return head === '—' ? '—' : e.textContent.trim();
+  })()`);
+  const readDisabled = () => ev(`[...document.querySelectorAll('.instrument.disk-screen button')].find((b) => b.textContent.trim() === 'READ')?.disabled`);
+  const orderNow = () => ev(`Number(document.querySelector('.disk-canvas').dataset.order)`);
+  const canvasDrawn = () => ev(`(() => {
+    const c = document.querySelector('.disk-canvas');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let lit = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 8) lit++;
+    return { w: c.width, h: c.height, litPx: lit };
+  })()`);
+  // A world point on the disk canvas, through the same symmetric extent and
+  // fill the bench fits: the laser body and the entry spot are fixed world
+  // positions, so the gestures can land on them at any canvas size.
+  const diskPoint = (wx, wy) => ev(`(() => {
+    const c = document.querySelector('.disk-canvas');
+    const r = c.getBoundingClientRect();
+    const s = Math.min(r.width * ${DISK_FILL} / (2 * ${DISK_HALF_CM}), r.height * ${DISK_FILL} / (2 * ${DISK_HALF_CM}));
+    return { x: r.left + r.width / 2 + ${wx} * s, y: r.top + r.height / 2 - ${wy} * s, s: +s.toFixed(3) };
+  })()`);
+  // The stage has no panel now: the audit sets it the way a student does,
+  // by dragging the laser and then nudging it with the arrow keys (0.005 cm
+  // a press). The drag is done in one-pixel steps so it also exercises the
+  // gesture; the keys finish on the exact 0.005 cm grid.
+  const keyStep = async (key, count) => {
+    const code = key === 'ArrowUp' ? 38 : 40;
+    for (let i = 0; i < count; i++) {
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode: code });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key, windowsVirtualKeyCode: code });
+      await sleep(12);
+    }
+  };
+  const setOffset = async (target) => {
+    await ev(`document.querySelector('.disk-canvas').focus({ preventScroll: true })`);
+    const from = await offsetNow();
+    const grip = await diskPoint(-9.9, from);
+    const dy = (target - from) * grip.s;
+    if (Math.abs(dy) >= 7) {
+      await mouse('mouseMoved', grip.x, grip.y);
+      await mouse('mousePressed', grip.x, grip.y);
+      const steps = Math.max(1, Math.ceil(Math.abs(dy)));
+      for (let i = 1; i <= steps; i++) {
+        await mouse('mouseMoved', grip.x, grip.y - (dy * i) / steps);
+        await sleep(8);
+      }
+      await mouse('mouseReleased', grip.x, grip.y - dy);
+      await sleep(150);
+    }
+    const now = await offsetNow();
+    const n = Math.round((target - now) / 0.005);
+    await keyStep(n > 0 ? 'ArrowUp' : 'ArrowDown', Math.abs(n));
+    await sleep(120);
+    return { from, to: await offsetNow() };
+  };
+  const lensState = () => ev(`(() => {
+    const l = document.querySelector('.disk-lens');
+    if (!l) return { present: false };
+    const cs = getComputedStyle(l);
+    const r = l.getBoundingClientRect();
+    return {
+      present: true, display: cs.display,
+      rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
+      onScreen: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
+    };
+  })()`);
+  const disk = { hintBefore: diskHintBefore, noteCard: dNote };
+
+  // The remote screen: its note, a READ at the load position (45° on N = 3),
+  // and the panel and menu under the pinned apparatus without a scroll.
+  await clickText('.instrument-menu button', 'REMOTE SCREEN');
+  await sleep(700);
+  disk.screenNote = await dismissNote();
+  await sleep(200);
+  disk.screenOnly = {
+    screen: await ev(CLEAR(`document.querySelector('.instrument.disk-screen')`)),
+    menu: await ev(CLEAR(`document.querySelector('.instrument-menu')`)),
+    hint: await ev(HINT),
+  };
+  await clickText('.instrument.disk-screen button', 'READ');
+  await sleep(200);
+  disk.read45 = await readNow();
+  // A frame at the working angle, where the chords and the screen are apart
+  // and the magnifier has a numeral to show; the end-of-run frame is at the
+  // zero check's near-zero angle and is not representative of the drawing.
+  await clip('.disk-frame', `disk-frame-45-${tag}`);
+
+  // The screen is the only instrument panel, and the canvas keeps drawing
+  // behind it. Every move of the stage must clear the reading (a stale one is
+  // a wrong one) and change data-offset.
+  disk.screenStill = {
+    screen: await ev(CLEAR(`document.querySelector('.instrument.disk-screen')`)),
+    drawn: await canvasDrawn(),
+  };
+
+  // Drag the laser up its stage while the panel is placed (the apparatus
+  // stays pinned), then READ there; then N = 4 and N = 5 at the same stage,
+  // so each reading is the selected encounter's deviation. The stage starts
+  // at 0 and the grip is on the laser's body, so the drag measures the
+  // gesture and doesn't run into the stop.
+  await setOffset(0);
+  await sleep(200);
+  await ev(`document.querySelector('.disk-canvas').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await sleep(200);
+  const grip = await diskPoint(-9.9, 0);
+  const dragFrom = await offsetNow();
+  await mouse('mouseMoved', grip.x, grip.y);
+  await mouse('mousePressed', grip.x, grip.y);
+  for (let i = 1; i <= 10; i++) { await mouse('mouseMoved', grip.x, grip.y - 3 * i); await sleep(15); }
+  await mouse('mouseReleased', grip.x, grip.y - 30);
+  await sleep(200);
+  const dragTo = await offsetNow();
+  disk.drag = { from: dragFrom, to: dragTo, moved: +(dragTo - dragFrom).toFixed(3), pxPerCm: grip.s, readCleared: (await readNow()) === '—' };
+  // The 30 px drag lands wherever the canvas scale puts it, and at this size
+  // that is within 0.0001 cm of a half-degree boundary on the screen. Settle
+  // the stage with the keys near 3.000 cm, where all three orders are clear
+  // of a boundary, so the recorded readings don't flip between runs.
+  await setOffset(3.0);
+  await sleep(200);
+  await clickText('.instrument.disk-screen button', 'READ');
+  await sleep(200);
+  disk.readAfterDrag = await readNow();
+  const orders = {};
+  for (const n of [4, 5]) {
+    await clickText('.disk-order button', String(n));
+    await sleep(200);
+    await clickText('.instrument.disk-screen button', 'READ');
+    await sleep(200);
+    orders[n] = { order: await orderNow(), read: await readNow() };
+  }
+  disk.orders = orders;
+
+  // The zero check: the stage back to 0.000 with the drag and keys, then the
+  // disk lifted out. The undeviated beam crosses the scale; the screen has no
+  // beam to read.
+  await setOffset(0);
+  await sleep(250);
+  const zeroOffset = await offsetNow();
+  await clickText('.disk-controls .disk-mount', 'DISK: IN');
+  await sleep(250);
+  disk.removed = {
+    offset: zeroOffset,
+    disk: await ev(`document.querySelector('.disk-canvas').dataset.disk`),
+    readDisabled: await readDisabled(),
+    drawn: await canvasDrawn(),
+  };
+  await ev(RESET_SCROLL);
+  await shots(`disk-removed-${tag}`);
+  await clip('.disk-frame', `disk-removed-frame-${tag}`);
+  await clickText('.disk-controls .disk-mount', 'DISK: REMOVED');
+  await sleep(250);
+
+  // Back to N = 3 and the disk in; arrow keys step the stage and the canvas
+  // keeps its focus and its drawing.
+  await clickText('.disk-order button', '3');
+  await ev(`document.querySelector('.disk-canvas').focus({ preventScroll: true })`);
+  const keyFrom = await offsetNow();
+  for (let i = 0; i < 4; i++) {
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 });
+  }
+  await sleep(200);
+  const keyTo = await offsetNow();
+  disk.keys = { from: keyFrom, to: keyTo, step: +(keyTo - keyFrom).toFixed(3) };
+  // Leave the run at the working angle with a reading on screen, so the
+  // viewport and full-page captures show the bench in use rather than the
+  // zero check's near-normal state.
+  await setOffset(4.245);
+  await sleep(200);
+  await clickText('.instrument.disk-screen button', 'READ');
+  await sleep(150);
+  disk.finalRead = await readNow();
+
+  // The reading lens: a press and hold on the entry rim (no drag) raises it;
+  // it is on screen and wholly visible, and a small drag moves it. Capture
+  // the viewport with it open, then release and check it is gone. The press
+  // point is the entry spot at the working angle, through the canvas's
+  // extent-and-fill transform.
+  const entry = await diskPoint(-4.241, 4.245);
+  await mouse('mouseMoved', entry.x, entry.y);
+  await mouse('mousePressed', entry.x, entry.y);
+  await sleep(520);
+  const lensOpened = await lensState();
+  await mouse('mouseMoved', entry.x + 12, entry.y + 12);
+  await sleep(200);
+  const lensMoved = await lensState();
+  const lensShot = await send('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(join(outDir, `disk-lens-${tag}.png`), Buffer.from(lensShot.result.data, 'base64'));
+  await mouse('mouseReleased', entry.x + 12, entry.y + 12);
+  await sleep(200);
+  const lensClosed = await lensState();
+  disk.lens = { opened: lensOpened, moved: lensMoved, closed: lensClosed, at: [Math.round(entry.x), Math.round(entry.y)] };
+  disk.atFold = await ev(VISIBLE({ canvas: '.disk-canvas', screen: '.instrument.disk-screen' }));
+  disk.reach = {
+    toScreenRead: await reach('.instrument.disk-screen .instrument-read', { canvas: '.disk-canvas', screenRead: '.instrument.disk-screen .instrument-read' }),
+    toScreenWhole: await reach('.instrument.disk-screen', { canvas: '.disk-canvas', screen: '.instrument.disk-screen' }),
+  };
+  await ev(RESET_SCROLL);
+  await shots(`disk-${tag}`);
+  await clip('.disk-frame', `disk-frame-${tag}`);
+  results[`disk-${tag}`] = { first: dFirst, hintDismissed: dHint, afterNote: dNoNote, ...disk };
+  }
+
+  if (PAGES.includes('prism')) {
+  // ---------- dispersion bench ----------
+  // At a fixed session seed, so the screen's printed zero and the tape's
+  // length are the same on every run and the baseline can carry them; each
+  // line's reading is then a deterministic function of the table's angle.
+  await send('Page.navigate', { url: base + '/simulations/prism' });
+  await sleep(2500);
+  await ev(`(() => { Object.keys(localStorage).filter(k => k.startsWith('praxis:')).forEach(k => localStorage.removeItem(k)); sessionStorage.setItem('praxis:session-seed', '27001'); })()`);
+  await send('Page.reload');
+  await sleep(3500);
+  if (s.mobile) await clickText('.pendulum-tabs button', 'SIMULATION');
+  await sleep(300);
+  const P_SELS = {
+    header: 'header', workspace: '.pendulum-workspace', pinned: '.prism-frame',
+    canvas: '.prism-canvas', controls: '.prism-controls', hint: '.bench-hint',
+    menu: '.instrument-menu', tape: '.instrument.measuring-tape',
+    tapeRead: '.instrument.measuring-tape .instrument-read',
+  };
+  const pHint = `document.querySelector('.bench-hint') ? 'strip' : document.querySelector('.bench-hint-reopen') ? 'collapsed to ?' : 'none'`;
+  const pFirst = await ev(GEOM(P_SELS));
+  const prismHintBefore = await ev(pHint);
+  const pHintDismissed = await dismissHint();
+  await sleep(400);
+  const pNote = await dismissNote(); // the prism's own note, waiting for the strip
+  await sleep(200);
+  const pNoNote = await ev(GEOM(P_SELS));
+  // Panel and menu wholly below the pinned apparatus, and the how-to
+  // collapsed, exactly as the disk checks them.
+  const P_CLEAR = (sel) => `(() => {
+    const e = ${sel}; if (!e) return null;
+    const r = e.getBoundingClientRect();
+    const head = document.querySelector('header').getBoundingClientRect().bottom;
+    const pin = document.querySelector('.prism-frame').getBoundingClientRect();
+    return { at: [Math.round(r.top), Math.round(r.bottom)], pinned: [Math.round(pin.top), Math.round(pin.bottom)], clear: r.top >= pin.bottom - 0.5 && r.top >= head - 0.5 && r.bottom <= innerHeight + 0.5 };
+  })()`;
+  const pDataset = (key) => ev(`document.querySelector('.prism-canvas').dataset[${JSON.stringify(key)}]`);
+  const pRotation = async () => Number(await pDataset('rotation'));
+  const pLine = () => pDataset('line');
+  const pPrism = () => pDataset('prism');
+  const pTir = () => pDataset('tir');
+  const pQ = async () => { const q = await pDataset('q'); return q === '' ? null : Number(q); };
+  const pH0 = async () => Number(await pDataset('h0'));
+  const pLength = async () => Number(await pDataset('length'));
+  const pReadNow = () => ev(`(() => {
+    const e = document.querySelector('.instrument.measuring-tape .instrument-read');
+    if (!e) return null;
+    const head = e.firstChild && e.firstChild.textContent ? e.firstChild.textContent.trim() : '';
+    return head === '—' ? '—' : e.textContent.trim();
+  })()`);
+  const pDrawn = () => ev(`(() => {
+    const c = document.querySelector('.prism-canvas');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let lit = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 8) lit++;
+    return { w: c.width, h: c.height, litPx: lit };
+  })()`);
+  // The brightest pixel in a small box round a world point, to sample what the
+  // scene actually painted there (the tape's index and a graduation).
+  const pSample = (wx, wy, r = 4) => ev(`(() => {
+    const c = document.querySelector('.prism-canvas');
+    const rect = c.getBoundingClientRect();
+    const dpr = c.width / rect.width;
+    const E = ${JSON.stringify(PRISM_EXTENT)};
+    const s = Math.min(rect.width * ${PRISM_FILL} / (E.right - E.left), rect.height * ${PRISM_FILL} / (E.top - E.bottom));
+    const mx = (E.left + E.right) / 2, my = (E.top + E.bottom) / 2;
+    const x = Math.round((rect.width / 2 + (${wx} - mx) * s) * dpr);
+    const y = Math.round((rect.height / 2 - (${wy} - my) * s) * dpr);
+    const n = ${2 * r + 1};
+    const d = c.getContext('2d').getImageData(Math.max(0, x - ${r}), Math.max(0, y - ${r}), n, n).data;
+    let best = [0, 0, 0], lum = -1;
+    for (let i = 0; i < d.length; i += 4) {
+      const l = d[i] + d[i + 1] + d[i + 2];
+      if (l > lum) { lum = l; best = [d[i], d[i + 1], d[i + 2]]; }
+    }
+    return { x: Math.round(x / dpr), y: Math.round(y / dpr), rgb: best };
+  })()`);
+  // A world point on the prism canvas, through the same fixed extent and fill
+  // the bench fits, so the table and the screen's slit line are reachable at
+  // any canvas size.
+  const prismPoint = (wx, wy) => ev(`(() => {
+    const c = document.querySelector('.prism-canvas');
+    const r = c.getBoundingClientRect();
+    const E = ${JSON.stringify(PRISM_EXTENT)};
+    const s = Math.min(r.width * ${PRISM_FILL} / (E.right - E.left), r.height * ${PRISM_FILL} / (E.top - E.bottom));
+    const mx = (E.left + E.right) / 2, my = (E.top + E.bottom) / 2;
+    return { x: r.left + r.width / 2 + (${wx} - mx) * s, y: r.top + r.height / 2 - (${wy} - my) * s, s: +s.toFixed(3) };
+  })()`);
+  const prismKey = async (key, count, shift = false) => {
+    const code = key === 'ArrowLeft' ? 37 : 39;
+    for (let i = 0; i < count; i++) {
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode: code, modifiers: shift ? 8 : 0 });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key, windowsVirtualKeyCode: code, modifiers: shift ? 8 : 0 });
+      await sleep(10);
+    }
+  };
+  const pSetRotation = async (target) => {
+    await ev(`document.querySelector('.prism-canvas').focus({ preventScroll: true })`);
+    const from = await pRotation();
+    const n = Math.round((target - from) / 0.25); // the arrow key's step
+    await prismKey(n > 0 ? 'ArrowRight' : 'ArrowLeft', Math.abs(n));
+    await sleep(150);
+    return { from, to: await pRotation() };
+  };
+  const pLensState = () => ev(`(() => {
+    const l = document.querySelector('.prism-lens');
+    if (!l) return { present: false };
+    const cs = getComputedStyle(l);
+    const r = l.getBoundingClientRect();
+    return {
+      present: true, display: cs.display,
+      rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
+      onScreen: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
+    };
+  })()`);
+  const prism = { hintBefore: prismHintBefore, noteCard: pNote };
+
+  // The tape: its note, a READ, and the panel and menu under the pinned
+  // apparatus without a scroll. The reading is L to 0.1 cm.
+  await clickText('.instrument-menu button', 'MEASURING TAPE');
+  await sleep(700);
+  prism.tapeNote = await dismissNote();
+  await sleep(200);
+  prism.tapeOnly = {
+    tape: await ev(P_CLEAR(`document.querySelector('.instrument.measuring-tape')`)),
+    menu: await ev(P_CLEAR(`document.querySelector('.instrument-menu')`)),
+    hint: await ev(pHint),
+  };
+  await clickText('.instrument.measuring-tape button', 'READ');
+  await sleep(200);
+  const tapeL = await pLength();
+  prism.tape = { read: await pReadNow(), h0: await pH0(), length: tapeL, drawn: await pDrawn() };
+  // The tape panel also prints its scale on the bench: a bright index at the
+  // screen plane, and graduations along the strip. The index is the reading.
+  prism.tape.benchIndex = await pSample(tapeL, -140.4, 4);
+  prism.tape.benchTick = await pSample(20, -139.6, 2);
+
+  // The magnifier reads the printed tape too: hold on the 40 cm graduation and
+  // photograph what it shows, then release.
+  await ev(`document.querySelector('.prism-canvas').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await sleep(200);
+  const tapeHold = await prismPoint(40, -140);
+  await mouse('mouseMoved', tapeHold.x, tapeHold.y);
+  await mouse('mousePressed', tapeHold.x, tapeHold.y);
+  await sleep(520);
+  const tapeLensOpen = await pLensState();
+  const tapeLensShot = await send('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(join(outDir, `prism-tape-lens-${tag}.png`), Buffer.from(tapeLensShot.result.data, 'base64'));
+  await mouse('mouseReleased', tapeHold.x, tapeHold.y);
+  await sleep(200);
+  prism.tape.lens = { opened: tapeLensOpen, closed: await pLensState(), at: [Math.round(tapeHold.x), Math.round(tapeHold.y)] };
+
+  // Every line, at the load angle: the selector highlights one and its
+  // screen reading is the selected line's, while all four images stay drawn.
+  const lineReads = {};
+  for (const nm of ['404.7', '435.8', '546.1', '579.1']) {
+    await clickText('.prism-lines button', nm);
+    await sleep(200);
+    lineReads[nm] = { line: Number(await pLine()), q: await pQ(), tir: await pTir() };
+  }
+  prism.lines = lineReads;
+
+  // The table turns with the keys, a quarter degree a press and 0.05 with Shift.
+  await ev(`document.querySelector('.prism-canvas').focus({ preventScroll: true })`);
+  const keyFrom = await pRotation();
+  await prismKey('ArrowLeft', 2);
+  await sleep(150);
+  const keyTo = await pRotation();
+  await prismKey('ArrowRight', 2);
+  await sleep(150);
+  const fineFrom = await pRotation();
+  await prismKey('ArrowRight', 4, true);
+  await sleep(150);
+  const fineTo = await pRotation();
+  prism.keys = { from: keyFrom, to: keyTo, step: +(keyTo - keyFrom).toFixed(2), fine: +(fineTo - fineFrom).toFixed(2) };
+
+  // The table also turns by dragging: a 20 px pull on the left half, 0.12 deg
+  // a pixel, and the canvas keeps its focus and its drawing.
+  await ev(`document.querySelector('.prism-canvas').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await sleep(200);
+  const grip = await prismPoint(0, 0);
+  const dragFrom = await pRotation();
+  await mouse('mouseMoved', grip.x, grip.y);
+  await mouse('mousePressed', grip.x, grip.y);
+  for (let i = 1; i <= 10; i++) { await mouse('mouseMoved', grip.x + 2 * i, grip.y); await sleep(15); }
+  await mouse('mouseReleased', grip.x + 20, grip.y);
+  await sleep(200);
+  const dragTo = await pRotation();
+  prism.drag = { from: dragFrom, to: dragTo, moved: +(dragTo - dragFrom).toFixed(2), pxPerCm: grip.s };
+
+  // Turned far enough the ray is totally internally reflected: no line
+  // reaches the screen, and the bench says so.
+  let tirGuard = 0;
+  while ((await pTir()) !== '1' && tirGuard++ < 90) await prismKey('ArrowRight', 2);
+  await sleep(200);
+  prism.tir = {
+    rotation: await pRotation(),
+    tir: await pTir(),
+    q: await pQ(),
+    badge: await ev(`(() => { const e = document.querySelector('.prism-tir'); return e ? e.textContent.trim() : null; })()`),
+  };
+
+  // Back to the turn-back of the yellow-green line (i_min = 54.09 deg, so
+  // t = 30 - i_min is -24 deg to the nearest half degree), where the four
+  // images stand furthest apart. Confirm the spot falls into and rises out
+  // of the turning point.
+  prism.turnback = await pSetRotation(-24.0);
+  await clickText('.prism-lines button', '546.1');
+  await sleep(200);
+  await ev(`document.querySelector('.prism-canvas').focus({ preventScroll: true })`);
+  const qAt = await pQ();
+  const qLeft = async () => { await prismKey('ArrowLeft', 1); await sleep(120); return pQ(); };
+  const qRight = async () => { await prismKey('ArrowRight', 1); await sleep(120); return pQ(); };
+  const qMinus = await qLeft();
+  const qBack = await qRight();
+  const qPlus = await qRight();
+  prism.turnback = { ...prism.turnback, q: qAt, minusStep: qMinus, back: qBack, plusStep: qPlus };
+  await pSetRotation(-24.0);
+
+  // The prism lifted out: the beam runs straight to the screen at the
+  // undeviated position (the screen's printed zero), and no line reaches it.
+  await clickText('.prism-controls .prism-mount', 'PRISM: IN');
+  await sleep(250);
+  prism.removed = {
+    prism: await pPrism(),
+    tir: await pTir(),
+    q: await pQ(),
+    drawn: await pDrawn(),
+    label: await ev(`document.querySelector('.prism-controls .prism-mount').textContent.trim()`),
+  };
+  await ev(RESET_SCROLL);
+  await shots(`prism-removed-${tag}`);
+  await clip('.prism-frame', `prism-removed-frame-${tag}`);
+  await clickText('.prism-controls .prism-mount', 'PRISM: REMOVED');
+  await sleep(250);
+
+  // The screen's press-and-hold lens: hold on the active slit line raises it,
+  // a small drag moves it, release puts it away.
+  await ev(`document.querySelector('.prism-canvas').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await sleep(200);
+  const L = await pLength();
+  const h0 = await pH0();
+  const q = (await pQ()) ?? 0;
+  const spot = await prismPoint(L, h0 - q);
+  await mouse('mouseMoved', spot.x, spot.y);
+  await mouse('mousePressed', spot.x, spot.y);
+  await sleep(520);
+  const lensOpened = await pLensState();
+  // The magnifier must actually show the bright slit image, not a dark
+  // rectangle: the spot is what sits under the crosshair when the lens opens.
+  const lensProbe = await ev(`(() => {
+    const c = document.querySelector('.prism-lens canvas');
+    if (!c) return null;
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    const dpr = c.width / 256;
+    const at = (x, y) => { const i = ((y * dpr) * c.width + x * dpr) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+    let core = { lum: -1, x: 0, y: 0 };
+    for (let y = 104; y <= 152; y++) for (let x = 104; x <= 152; x++) {
+      const [r, g, b] = at(x, y); const lum = r + g + b;
+      if (lum > core.lum) core = { lum, x, y };
+    }
+    const centre = at(128, 128);
+    return { w: c.width / dpr, h: c.height / dpr, centre, core };
+  })()`);
+  const lensShot = await send('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(join(outDir, `prism-lens-${tag}.png`), Buffer.from(lensShot.result.data, 'base64'));
+  await mouse('mouseMoved', spot.x + 3, spot.y + 3);
+  await sleep(200);
+  const lensMoved = await pLensState();
+  await mouse('mouseReleased', spot.x + 3, spot.y + 3);
+  await sleep(200);
+  const lensClosed = await pLensState();
+  prism.lens = { opened: lensOpened, probe: lensProbe, moved: lensMoved, closed: lensClosed, at: [Math.round(spot.x), Math.round(spot.y)], q };
+
+  // The lens is not restricted to the rule: a hold on the prism raises it too,
+  // and release puts it away.
+  const tablePt = await prismPoint(0, 0);
+  await mouse('mouseMoved', tablePt.x, tablePt.y);
+  await mouse('mousePressed', tablePt.x, tablePt.y);
+  await sleep(520);
+  const lensOnTable = await pLensState();
+  await mouse('mouseReleased', tablePt.x, tablePt.y);
+  await sleep(200);
+  prism.lensAnywhere = { opened: lensOnTable, closed: await pLensState(), at: [Math.round(tablePt.x), Math.round(tablePt.y)] };
+
+  prism.atFold = await ev(VISIBLE({ canvas: '.prism-canvas', tapeRead: '.instrument.measuring-tape .instrument-read' }));
+  prism.reach = {
+    toTapeRead: await reach('.instrument.measuring-tape .instrument-read', { canvas: '.prism-canvas', tapeRead: '.instrument.measuring-tape .instrument-read' }),
+    toTapeWhole: await reach('.instrument.measuring-tape', { canvas: '.prism-canvas', tape: '.instrument.measuring-tape' }),
+  };
+  await ev(RESET_SCROLL);
+  await shots(`prism-${tag}`);
+  await clip('.prism-frame', `prism-frame-${tag}`);
+  results[`prism-${tag}`] = { first: pFirst, hintDismissed: pHintDismissed, afterNote: pNoNote, ...prism };
   }
 }
 

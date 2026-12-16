@@ -17,6 +17,13 @@
 // `onStartOver` props come from
 // ExperimentWorkspace, which owns the part's state. CSS classes keep the
 // "pendulum-" prefix — see the matching note on DataTable.
+//
+// Two optional pieces shape the top of the pane: `experiment` is the main
+// experiment title (Pendulum, Microwave Optics, ...), rendered prominently
+// and the same across every part; `title` is the part's own focus, a smaller
+// line beneath it. The introduction is the part's `body`, plus an optional
+// `context` block (a paragraph, and optionally one external link) for
+// background that sits above it under the INTRODUCTION heading.
 import AnswerBox from './AnswerBox';
 import StartOver from './StartOver';
 import { answerFor } from '@/lib/experiment/useCommittedAnswer';
@@ -51,14 +58,35 @@ export default function ExperimentGuide({ def, answer, onStartOver }) {
   const hasFormulae = def.formulae && def.formulae.length > 0;
   const hasTask = def.task && def.task.length > 0;
   const hasHints = def.hints && def.hints.length > 0;
+  const hasIntroduction = def.context || def.body;
   const stored = answer.answer;
   const commit = answer.commit;
 
   return (
     <div className="pendulum-guide">
-      <span className="tag">{def.tag}</span>
-      <h3>{def.title}</h3>
-      {def.body}
+      {def.tag && <span className="tag">{def.tag}</span>}
+      <h3>{def.experiment ?? def.title}</h3>
+      {def.experiment && def.title && def.title !== def.experiment && (
+        <p className="guide-part-title">{def.title}</p>
+      )}
+      {hasIntroduction && (
+        <>
+          <h4>INTRODUCTION</h4>
+          {def.context && (
+            <div className="guide-context">
+              {def.context.body}
+              {def.context.link && (
+                <p className="guide-context-link">
+                  <a href={def.context.link.href} target="_blank" rel="noreferrer">
+                    {def.context.link.label}
+                  </a>
+                </p>
+              )}
+            </div>
+          )}
+          {def.body}
+        </>
+      )}
       {def.credit && <p className="pendulum-guide-credit">{def.credit}</p>}
 
       {hasFormulae && (

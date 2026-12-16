@@ -21,10 +21,12 @@ import Link from 'next/link';
 import { M, Eq } from '@/components/Maths';
 import Fig from '@/components/Fig';
 import GuideQ from '@/components/GuideQ';
+import GuideSlot from '@/components/GuideSlot';
 import PartBStageOne from './figures/PartBStageOne';
 import PartBStageTwo from './figures/PartBStageTwo';
 import MicrowavePartA from './figures/MicrowavePartA';
 import MicrowavePartB from './figures/MicrowavePartB';
+import DiskScan from './figures/DiskScan';
 import { guideHref } from '@/data/guide';
 
 export const intro = (
@@ -38,10 +40,16 @@ export const intro = (
     </p>
     <p>
       The first two examples use the pendulum because it exercises every step: a table, a
-      linearisation, a gradient, an uncertainty, and a result that has to be reported. The other
+      linearisation, a gradient, an uncertainty, and a result that has to be reported. The next
       two are the microwave experiment: Part A, where the answer has to be a whole number, and
-      Part B, where the line comes out straight and the answer still comes out wrong. Nothing in
-      the method is specific to either experiment.
+      Part B, where the line comes out straight and the answer still comes out wrong. The last two
+      are the glass disk: its Part A looks clean and is wrong, and its Part B finds the minimum of
+      a curve and gets the answer without reading the angle that trapped Part A. Nothing in the
+      method is specific to any of the experiments.
+    </p>
+    <p>
+      The four sections after the examples take the same procedure apart stage by stage —
+      Measurement, Data, Plotting, Data Analysis — with a place for a screenshot of each.
     </p>
   </>
 );
@@ -923,6 +931,456 @@ export const bodies = {
         answer is right. The only defence is measuring the zero, here by blocking the beam and
         reading the meter, before taking anything else.
       </p>
+    </>
+  ),
+  // Every number in this example comes from scripts/disk-verify.mjs: check 11
+  // for its own table, both fits, the zero check, Part B's value and the
+  // propagation; check 4 for Part B's spread; check 5 for the intercept test's
+  // false-positive rate; check 8 for the corner the addition is judged at;
+  // check 9 for how the total moves with the student's sampling. The seed
+  // (24001) and the rim zero (+0.65 deg) were fixed before the check's first
+  // run and not chosen for the result.
+  // Rerun the check before changing any figure here. The 5 deg set is the
+  // reference sampling, and the answer states it because check 9 shows the
+  // total moves with the student's choice. No figure: check 11 measures the
+  // offset's residual curve at 1.1e-3 against a 0.9e-3 scatter, so a residual
+  // plot would show the screen's rounding, not the zero.
+  'hidden-zero': (
+    <>
+      <p>
+        Part A of the glass disk experiment sends a laser beam into the edge of a glass disk and
+        follows the beam that leaves on its third encounter with the rim. The entry point is set on
+        the disk’s graduated rim, where the angle of incidence <M>{String.raw`\alpha`}</M> is read;
+        the exit beam is caught on a remote screen, where its deviation{' '}
+        <M>{String.raw`\delta`}</M> is read. Both scales are read to half a degree. Here is one
+        session’s thirteen readings, every five degrees from 15° to 75°. The spot is followed as
+        the disk is translated, so the deviation is counted cumulatively and may pass a full turn:
+        the last row reads 363.0°, three degrees beyond 360°, not 3.0°.
+      </p>
+
+      <h3>The readings</h3>
+
+      <GuideQ q="The screen measures δ, but Snell’s law needs the angle inside the glass, β. How do you get β?">
+        <p>The experiment gives two relations, the deviation and the refraction:</p>
+        <Eq>{String.raw`\delta = 2\alpha + (N - 1)(180^\circ - 2\beta), \qquad \sin\alpha = n\sin\beta`}</Eq>
+        <p>
+          With <M>N = 3</M> the first becomes{' '}
+          <M>{String.raw`\delta = 2\alpha + 360^\circ - 4\beta`}</M>, so
+        </p>
+        <Eq>{String.raw`\beta = \frac{2\alpha + 360^\circ - \delta}{4}`}</Eq>
+        <p>
+          That gives <M>{String.raw`\beta`}</M> for every row from the two readings alone, before
+          anything is fitted.
+        </p>
+      </GuideQ>
+
+      <div className="guide-table">
+        <table>
+          <thead>
+            <tr>
+              <th><M>{String.raw`\alpha`}</M> (°)</th>
+              <th><M>{String.raw`\delta`}</M> (°)</th>
+              <th><M>{String.raw`\beta`}</M> (°)</th>
+              <th><M>{String.raw`\sin\alpha`}</M></th>
+              <th><M>{String.raw`\sin\beta`}</M></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>15.0</td><td>353.5</td><td>9.13</td><td>0.25882</td><td>0.15859</td></tr>
+            <tr><td>20.0</td><td>351.5</td><td>12.13</td><td>0.34202</td><td>0.21005</td></tr>
+            <tr><td>25.0</td><td>350.0</td><td>15.00</td><td>0.42262</td><td>0.25882</td></tr>
+            <tr><td>30.0</td><td>348.0</td><td>18.00</td><td>0.50000</td><td>0.30902</td></tr>
+            <tr><td>35.0</td><td>347.0</td><td>20.75</td><td>0.57358</td><td>0.35429</td></tr>
+            <tr><td>40.0</td><td>346.5</td><td>23.38</td><td>0.64279</td><td>0.39675</td></tr>
+            <tr><td>45.0</td><td>346.5</td><td>25.88</td><td>0.70711</td><td>0.43641</td></tr>
+            <tr><td>50.0</td><td>347.0</td><td>28.25</td><td>0.76604</td><td>0.47332</td></tr>
+            <tr><td>55.0</td><td>348.5</td><td>30.38</td><td>0.81915</td><td>0.50566</td></tr>
+            <tr><td>60.0</td><td>350.5</td><td>32.38</td><td>0.86603</td><td>0.53546</td></tr>
+            <tr><td>65.0</td><td>353.5</td><td>34.13</td><td>0.90631</td><td>0.56100</td></tr>
+            <tr><td>70.0</td><td>357.5</td><td>35.63</td><td>0.93969</td><td>0.58248</td></tr>
+            <tr><td>75.0</td><td>363.0</td><td>36.75</td><td>0.96593</td><td>0.59832</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <GuideQ q="What do you plot, and what should the plot show?">
+        <p>
+          Snell’s law is <M>{String.raw`\sin\alpha = n\sin\beta`}</M>, so plot{' '}
+          <M>{String.raw`\sin\alpha`}</M> against <M>{String.raw`\sin\beta`}</M>. The points should
+          lie on a straight line through the origin, with gradient <M>n</M>.
+        </p>
+      </GuideQ>
+
+      <p>The thirteen points lie on a line. A least-squares fit gives</p>
+      <Eq>{String.raw`\sin\alpha = 0.0046 + 1.6078\,\sin\beta`}</Eq>
+      <p>
+        with a standard error of 0.0021 on the gradient. The points sit close to the line, and the
+        intercept is 0.0046. Reported as the fit supports,
+      </p>
+      <Eq>{String.raw`n = 1.608 \pm 0.002`}</Eq>
+
+      <p>
+        It is wrong. Part B, the mean of its N = 4 and N = 5 answers in the same session on the same
+        disk, gives <M>{String.raw`n = 1.6202 \pm 0.0014`}</M>. The two answers differ by 0.0124,
+        nearly five times the combined standard error they quote, so they cannot both be right. The
+        Part A fit gives no warning: the line is straight, the scatter is small, and the gradient’s
+        standard error is 0.0021 against a shift of 0.012. The disagreement is the only sign that
+        anything is wrong.
+      </p>
+
+      <h3>The zero</h3>
+
+      <GuideQ q="Part A and Part B share the disk but not this reading. Which reading could carry a constant offset, and what would check it?">
+        <p>
+          <M>{String.raw`\alpha`}</M> is an absolute reading. The disk is set by the rim’s own scale,
+          so wherever that scale’s zero sits, every <M>{String.raw`\alpha`}</M> carries it.{' '}
+          <M>{String.raw`\delta`}</M> is not: it is the angle between the exit beam and the screen’s
+          axis, and the axis is set by the undeviated beam. A rotation of the printed scale moves
+          every <M>{String.raw`\alpha`}</M> and no <M>{String.raw`\delta`}</M>.
+        </p>
+        <p>
+          The check is to take the disk out and let the beam cross the rim undeviated, where the
+          scale should read 0°. It reads +0.5°, so every{' '}
+          <M>{String.raw`\alpha`}</M> in the table is half a degree too large.
+        </p>
+      </GuideQ>
+
+      <p>
+        Subtract 0.5° from each <M>{String.raw`\alpha`}</M>, recompute{' '}
+        <M>{String.raw`\beta`}</M> from the same <M>{String.raw`\delta`}</M>, and refit:
+      </p>
+      <Eq>{String.raw`n = 1.6181 \pm 0.0019, \qquad \text{intercept } 0.0008`}</Eq>
+      <p>
+        The line is as straight as it was. The intercept has fallen from 0.0046 to 0.0008, so the
+        offset was showing there too; but that is a clue in hindsight, not a test, because with no
+        offset at all a two-standard-error test on the intercept fires in about a third of sessions.
+        The answer now sits 0.00186 from the true index, 1.62 — only 0.00005 inside the fit’s own
+        standard error of 0.00191. That is luck, and the interval has to cover the session that
+        draws a worse one.
+      </p>
+
+      <h3>The propagation</h3>
+
+      <p>
+        The check is read to the rim’s half division, so the 0.5° it found could itself be out by a
+        quarter of a degree. The fit’s error says nothing about that: it measures the scatter of the
+        thirteen points about their line, while the quarter degree is a possible fixed offset in
+        every <M>{String.raw`\alpha`}</M>, shifting the line without widening it.
+      </p>
+
+      <GuideQ q="How far does a quarter degree of leftover offset move n, and how does it combine with the fit error?">
+        <p>
+          At this sampling the gradient moves 0.02101 per degree of rim offset, so a quarter of a
+          degree moves it
+        </p>
+        <Eq>{String.raw`0.02101 \times 0.25^\circ = 0.0053`}</Eq>
+        <p>
+          That is a bound, not a standard uncertainty: the leftover is one fixed offset somewhere in
+          ±0.25°, and a session can sit at the end of it. It adds to the fit error rather than
+          combining in quadrature:
+        </p>
+        <Eq>{String.raw`n = 1.6181 \pm (0.0019 + 0.0053) = 1.6181 \pm 0.0072`}</Eq>
+      </GuideQ>
+
+      <p>
+        Quadrature is the guide’s usual rule, and it is the wrong tool here. This residual is a
+        bound on one fixed unknown, not a scatter of independent readings, and the guide’s{' '}
+        <Link href={guideHref('error-analysis')}>error analysis</Link> is where that distinction is
+        drawn. At the far end of the check — a full 0.25° left, with the smallest fit error a session
+        at this sampling produces, 0.0013 — the corrected answer sits 0.0064 from the true index.
+        Against that:
+      </p>
+      <div className="guide-table">
+        <table>
+          <thead>
+            <tr>
+              <th>combination</th>
+              <th>quoted</th>
+              <th>against 0.0064</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>the fit error alone</td><td>0.0013</td><td>short by 0.0051</td></tr>
+            <tr><td>fit and bound in quadrature</td><td>0.0054</td><td>short by 0.0009</td></tr>
+            <tr><td>fit and bound added</td><td>0.0066</td><td>covers by 0.0002</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Quadrature adds only a second-order 0.0002 to the bound; adding brings the fit error itself,
+        0.0013, and that is what covers the corner. A session does not sample this term: it sits
+        wherever the rim’s zero leaves it, and the answer has to hold at the far end.
+      </p>
+
+      <p>So, from thirteen readings at five-degree steps:</p>
+      <Eq>{String.raw`n = 1.618 \pm 0.007`}</Eq>
+      <p>
+        The bench’s offset here was +0.65°, so the check’s 0.5° left 0.15° in the data, inside the
+        quarter degree the check can leave.
+      </p>
+
+      <h3>What the interval does not cover</h3>
+
+      <p>
+        Even that interval is not a guarantee. With no offset at all, the rim’s and the screen’s
+        rounding still move the fitted gradient by 0.0008 — 1.6208 against 1.6200 — and neither term
+        above contains it. A fit’s standard error measures scatter about its own line, so it does not
+        grow to cover a fixed bias, and the bound is half a rim division of the offset, not of the
+        rounding. Nothing in the procedure reveals it. The same calculation, repeated for the other
+        reading sets the task allows, finds three of the eight where the sum falls short of the worst
+        corner (six, nine and twenty-five readings) by up to 0.0004; the five-degree set above clears
+        it by 0.0002. A student can do every step correctly and still quote an interval that misses.
+        That is what a systematic in the instruments does, and the write-up should name it rather
+        than widen the bar after the fact.
+      </p>
+
+      <p>
+        Part B is the last word. It measures <M>{String.raw`\beta`}</M> from the positions of the
+        spots around the rim, so it never reads <M>{String.raw`\alpha`}</M> and never meets the zero:
+        1.6202 in the session where Part A first said 1.608. Part A’s first answer was wrong, and its
+        error bar said otherwise; the corrected answer is nearly right; Part B is right.
+      </p>
+    </>
+  ),
+  // Every number in this example comes from scripts/disk-verify.mjs: check 12
+  // for the scans, vertices, spot positions, regressions and both answers;
+  // check 4 for the session-to-session spread and the ±20° comparison. Check 12
+  // is check 11's session continued: Part A's rows draw from seed 24001 and the
+  // Part B draws that follow from 24002, so this pair is the one Part A's
+  // example quotes. The rim zero is the same +0.65 deg. Rerun the check before
+  // changing a figure here.
+  // One figure, Fig. 5.5: the scan earns it because the coarse bottom is flat
+  // to the screen's division and the fine scan is what locates the vertex.
+  // The positions against k stay in the text: their residuals are only the
+  // rim's half division (check 12), so a plot would show a straight line and
+  // nothing else.
+  'minimum-window': (
+    <>
+      <p>
+        Part B of the glass disk experiment sends the same beam into the same disk and follows the
+        beams that leave on its fourth and fifth encounters with the rim. It never reads the angle
+        of incidence <M>{String.raw`\alpha`}</M>. Instead it scans the deviation{' '}
+        <M>{String.raw`\delta`}</M> against the rim reading <M>r</M>, finds the minimum of that
+        curve, and at the minimum records where the spots sit around the rim. The answer comes from
+        the spacing of those spots. This is the same session as Part A's worked example, with the
+        rim's printed zero at +0.65°.
+      </p>
+
+      <h3>The scan</h3>
+
+      <p>
+        The coarse scan takes the rim reading in 5° steps from 5° to 85°. For <M>N = 4</M> the
+        deviation falls from 532.5° at 5° to 466.0° at 60°, then rises to 481.0° at 85°. For{' '}
+        <M>N = 5</M> it falls from 708.0° at 5° to 576.5° at 70° and rises to 585.0° at 85°. Both
+        curves are smooth and both have a minimum.
+      </p>
+
+      <GuideQ q="The coarse scan puts the minimum somewhere between two readings. Why is that not enough?">
+        <p>
+          Because the bottom is flat. At <M>N = 4</M> the readings at 60° and 65° are both 466.0°;
+          at <M>N = 5</M> the readings at 70° and 75° differ by half a degree, which is the screen's
+          own resolution. A parabola through the coarse points would put the vertex wherever that
+          rounding left it. The screen reads <M>{String.raw`\delta`}</M> to 0.5°, so the scan has to
+          be fine enough that the curvature is larger than the rounding.
+        </p>
+      </GuideQ>
+
+      <p>
+        The fine scan takes 1° steps over a 20° span centred where the coarse scan flattened: 53° to
+        73° for <M>N = 4</M>, where 60° and 65° tied, and 60° to 80° for <M>N = 5</M>. A parabola
+        fitted to each set gives vertices at 63.55° and 71.27°. The bench is set to the nearest half
+        degree, 63.5° and 71.5°, because that is what the rim can be read to.
+      </p>
+
+      <Fig
+        num="5.5"
+        id="fig-disk-scan"
+        caption="Deviation δ against the rim reading r, for N = 4 and N = 5. The upper panel in each column is the coarse 5° scan; the lower panel zooms in on the 1° scan near the minimum, with the screen's half-degree reading as an error bar. The dashed line is the fitted vertex, 63.55° and 71.27°; the answer uses the settings 63.5° and 71.5°. The coarse bottom is flat to a screen division, which is why the fine scan is needed."
+      >
+        <DiskScan />
+      </Fig>
+
+      <p>
+        The vertices are not the true minima: those are 63.87° and 71.44° on the rim, so the fitted
+        vertex is 0.31° and 0.17° low. That does not matter for <M>n</M>, because the vertex only
+        says where to stop and record the spots. The value of <M>n</M> comes from the spots
+        themselves.
+      </p>
+
+      <h3>The spots</h3>
+
+      <GuideQ q="How do seven positions around the rim give the angle inside the disk?">
+        <p>
+          Every chord inside the disk meets the rim at the same angle{' '}
+          <M>{String.raw`\beta`}</M>, so each encounter advances the impact point by the same angle{' '}
+          <M>{String.raw`\gamma = 180^\circ - 2\beta`}</M>. The seven readings are therefore{' '}
+          <M>{String.raw`\alpha + k\gamma`}</M> for <M>k = 0</M> to 6, and a straight line through
+          them against <M>k</M> has gradient <M>{String.raw`\gamma`}</M>.
+        </p>
+        <p>
+          At 63.5° the <M>N = 4</M> readings are 63.5°, 177.0°, 290.0°, 403.5°, 516.5°, 630.0° and
+          743.0°. The gradient is <M>{String.raw`113.25^\circ \pm 0.028^\circ`}</M>, so{' '}
+          <M>{String.raw`\beta = (180^\circ - 113.25^\circ)/2 = 33.375^\circ`}</M>. At 71.5° the{' '}
+          <M>N = 5</M> readings are 71.5°, 180.0°, 289.0°, 397.5°, 506.0°, 614.5° and 723.0°;
+          their gradient is <M>{String.raw`108.59^\circ \pm 0.031^\circ`}</M>, so{' '}
+          <M>{String.raw`\beta = 35.705^\circ`}</M>.
+        </p>
+      </GuideQ>
+
+      <p>
+        The readings pass a full turn because the spot is followed around the rim, so the line is
+        fitted to the unwrapped positions, not to the readings modulo 360°. The largest residual is
+        0.143° at <M>N = 4</M> and 0.232° at <M>N = 5</M>, both inside the rim's half division. A
+        plot of the positions against <M>k</M> would therefore show a straight line and nothing
+        else, which is why the figure is the scan and the positions stay in the text.
+      </p>
+
+      <h3>The index from β alone</h3>
+
+      <GuideQ q="At the minimum, how do you get n from β without using α?">
+        <p>
+          Differentiate <M>{String.raw`\delta = 2\alpha + (N - 1)(180^\circ - 2\beta)`}</M> at the
+          minimum. <M>{String.raw`d\delta/d\alpha = 0`}</M> gives{' '}
+          <M>{String.raw`d\beta/d\alpha = 1/(N - 1)`}</M>; differentiating Snell's law gives{' '}
+          <M>{String.raw`\cos\alpha = n\cos\beta/(N - 1)`}</M>. Square both and add, and{' '}
+          <M>{String.raw`\alpha`}</M> disappears:
+        </p>
+        <Eq>{String.raw`\frac{1}{n^2} = \sin^2\beta + \frac{\cos^2\beta}{(N - 1)^2}`}</Eq>
+        <p>
+          So <M>n</M> follows from <M>{String.raw`\beta`}</M> and <M>N</M> alone. For{' '}
+          <M>N = 4</M>, <M>{String.raw`\beta = 33.375^\circ`}</M> gives{' '}
+          <M>{String.raw`n = 1.62197 \pm 0.00042`}</M>; for <M>N = 5</M>,{' '}
+          <M>{String.raw`\beta = 35.705^\circ`}</M> gives{' '}
+          <M>{String.raw`n = 1.61834 \pm 0.00051`}</M>. The errors are the regressions' own,
+          propagated through <M>{String.raw`\beta`}</M>.
+        </p>
+      </GuideQ>
+
+      <p>
+        The two answers differ by 0.00363 and their mean is 1.62016. The mean's fit error is
+        0.00033, but that is not the uncertainty to quote: it measures the scatter of the seven
+        spots about their line, not the spread of the whole experiment from session to session.
+        Repeating the whole procedure 2000 times gives a spread of 0.00138, so the answer is
+      </p>
+      <Eq>{String.raw`n = 1.6202 \pm 0.0014`}</Eq>
+      <p>
+        Quoting the fit error alone would claim a precision the method does not have. The
+        simulation's true index is 1.6200, inside the interval.
+      </p>
+
+      <h3>The window</h3>
+
+      <GuideQ q="The scan could be twice as wide. What would that buy, and what would it cost?">
+        <p>
+          Rescan the same session over ±20° instead of ±10°: 41 points per order, vertices at
+          63.03° and 70.83°, and <M>{String.raw`n = 1.62660`}</M> and <M>1.62513</M>. In this
+          session that moves <M>n</M> by +0.00463 at <M>N = 4</M> and +0.00678 at <M>N = 5</M>,
+          and their mean, 1.62586, is 0.00571 above the ±10° answer. It is not this session's bad
+          luck: across 2000 sessions the wider window's bias is 0.0061 higher at <M>N = 4</M> and
+          0.0038 higher at <M>N = 5</M>, and the average's bias grows from +0.0019 to +0.0069.
+        </p>
+        <p>
+          The spread does not fall. At <M>N = 5</M> it stays at 0.0017; for the average it moves
+          from 0.0014 to 0.0012, not enough to buy back the bias. The spread is set by the rounding
+          of the seven spots, not by how many scan points locate the vertex. Widening the window
+          only fits the parabola over a range where <M>{String.raw`\delta(\alpha)`}</M> is no longer
+          symmetric, so the vertex moves and the answer shifts with it.
+        </p>
+      </GuideQ>
+
+      <h3>Why the zero does not reach this answer</h3>
+
+      <p>
+        The rim's printed zero is +0.65° in this session, so every reading in the scan and every
+        spot position is 0.65° high. The scan's minimum is therefore at 63.87° on the rim rather
+        than 63.22°, and the vertex moves with the zero. But the seven positions move with it too,
+        and <M>{String.raw`\gamma`}</M> is a difference of positions, so the zero cancels: the
+        regression's intercept absorbs it and the gradient does not change. The index comes from{' '}
+        <M>{String.raw`\beta`}</M>, which comes from <M>{String.raw`\gamma`}</M>, not from the
+        vertex's reading. The zero never enters the answer.
+      </p>
+      <p>
+        That is the contrast with{' '}
+        <Link href={guideHref('worked-examples', 'hidden-zero')}>Part A's worked example</Link>. Part
+        A reads <M>{String.raw`\alpha`}</M> on the same rim, so the zero shifts every{' '}
+        <M>{String.raw`\alpha`}</M> and tilts its <M>{String.raw`\sin\alpha`}</M> against{' '}
+        <M>{String.raw`\sin\beta`}</M> line. Part B reads only differences of rim positions, and
+        uses the screen only to find where to stop. In this session Part A's uncorrected fit gave{' '}
+        <M>{String.raw`n = 1.608 \pm 0.002`}</M> and its corrected answer{' '}
+        <M>{String.raw`1.6181 \pm 0.0072`}</M>; Part B gives <M>{String.raw`1.6202 \pm 0.0014`}</M>.
+        The zero check that rescued Part A is not needed here, and the answer is more precise
+        without it.
+      </p>
+    </>
+  ),
+
+  // The four stages the dispersion experiment's problem pane used to carry.
+  // Method belongs in the guide, so they live here and are generic; each has a
+  // screenshot slot for the drawing to be added later.
+  'worked-measurement': (
+    <>
+      <p>
+        A worked example starts with readings, not with a graph. Read each instrument to its own
+        resolution, write the unit in the heading, and put down the uncertainty at the same time —
+        not afterwards, from memory. Where a reading is a difference of two marks, or where the
+        instrument has a zero you can check, make that check before the main run and record what
+        it read.
+      </p>
+      <p>
+        A repeat at one setting is cheap and tells you how well you can place a reading. It says
+        nothing about a fixed offset: only a zero check or a second method can do that.
+      </p>
+      <p>
+        More in the guide: <Link href={guideHref('measurement')}>Measurement and devices</Link>.
+      </p>
+      <GuideSlot caption="A reading taken from the bench, with its uncertainty written beside it." />
+    </>
+  ),
+
+  'worked-data': (
+    <>
+      <p>
+        Give each reading its own row and keep the raw value as it came off the instrument;
+        calculated columns come after the raw ones, never instead of them. Put the symbol and the
+        unit in the heading and keep the same precision down a column. Repeats go in adjacent
+        columns with the mean beside them, so the spread is visible rather than hidden inside one
+        number.
+      </p>
+      <p>
+        More in the guide: <Link href={guideHref('tabulation')}>Tabulation</Link>.
+      </p>
+      <GuideSlot caption="A results table with raw readings, units in the headings and calculated columns." />
+    </>
+  ),
+
+  'worked-plotting': (
+    <>
+      <p>
+        Choose the axes from the relation you are testing, not from the columns you happen to
+        have. If the relation is not a straight line, linearise it first and plot the quantity
+        that should be linear. Every point whose uncertainty you can estimate gets error bars,
+        and the line is drawn through the bars, not through the points alone.
+      </p>
+      <p>
+        More in the guide: <Link href={guideHref('graphing')}>Graphing</Link>.
+      </p>
+      <GuideSlot caption="A graph with error bars, the line of best fit and the worst acceptable lines." />
+    </>
+  ),
+
+  'worked-data-analysis': (
+    <>
+      <p>
+        Read the gradient and intercept from the line, with the steepest and shallowest lines
+        giving the uncertainty. Carry that uncertainty through the relation to the result, add
+        the terms that are independent, and quote the result to the precision the uncertainty
+        supports. Say which term dominates, and name any systematic the check left behind.
+      </p>
+      <p>
+        More in the guide:{' '}
+        <Link href={guideHref('error-analysis')}>Error analysis</Link>.
+      </p>
+      <GuideSlot caption="One quantity carried through to a result with its uncertainty." />
     </>
   ),
 };

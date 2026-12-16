@@ -11,6 +11,7 @@ export const circuitsNonlinearParts = [
     key: 'parta',
     label: 'PART A',
     tag: 'PART A',
+    experiment: 'Non-Linear Circuit Elements',
     title: 'Find B from a thermistor',
     body: (
       <p>
@@ -33,6 +34,7 @@ export const circuitsNonlinearParts = [
     key: 'partb',
     label: 'PART B',
     tag: 'PART B',
+    experiment: 'Non-Linear Circuit Elements',
     title: 'A capacitance that depends on voltage',
     body: (
       <>

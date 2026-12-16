@@ -1,0 +1,2330 @@
+{
+ "results": {
+  "prism-1920x1080": {
+   "first": {
+    "vw": 1920,
+    "vh": 1080,
+    "docH": 1677,
+    "header": {
+     "top": 0,
+     "bottom": 63,
+     "left": 0,
+     "right": 1905,
+     "h": 63,
+     "w": 1905
+    },
+    "workspace": {
+     "top": 134,
+     "bottom": 1489,
+     "left": 28,
+     "right": 1877,
+     "h": 1355,
+     "w": 1849
+    },
+    "pinned": {
+     "top": 161,
+     "bottom": 818,
+     "left": 904,
+     "right": 1804,
+     "h": 656,
+     "w": 900
+    },
+    "canvas": {
+     "top": 162,
+     "bottom": 702,
+     "left": 905,
+     "right": 1803,
+     "h": 540,
+     "w": 898
+    },
+    "controls": {
+     "top": 702,
+     "bottom": 749,
+     "left": 905,
+     "right": 1803,
+     "h": 47,
+     "w": 898
+    },
+    "hint": {
+     "top": 749,
+     "bottom": 817,
+     "left": 905,
+     "right": 1803,
+     "h": 67,
+     "w": 898
+    },
+    "menu": {
+     "top": 834,
+     "bottom": 871,
+     "left": 904,
+     "right": 1804,
+     "h": 37,
+     "w": 900
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintDismissed": true,
+   "afterNote": {
+    "vw": 1920,
+    "vh": 1080,
+    "docH": 1677,
+    "header": {
+     "top": 0,
+     "bottom": 63,
+     "left": 0,
+     "right": 1905,
+     "h": 63,
+     "w": 1905
+    },
+    "workspace": {
+     "top": 134,
+     "bottom": 1489,
+     "left": 28,
+     "right": 1877,
+     "h": 1355,
+     "w": 1849
+    },
+    "pinned": {
+     "top": 161,
+     "bottom": 750,
+     "left": 904,
+     "right": 1804,
+     "h": 589,
+     "w": 900
+    },
+    "canvas": {
+     "top": 162,
+     "bottom": 702,
+     "left": 905,
+     "right": 1803,
+     "h": 540,
+     "w": 898
+    },
+    "controls": {
+     "top": 702,
+     "bottom": 749,
+     "left": 905,
+     "right": 1803,
+     "h": 47,
+     "w": 898
+    },
+    "hint": null,
+    "menu": {
+     "top": 766,
+     "bottom": 803,
+     "left": 904,
+     "right": 1804,
+     "h": 37,
+     "w": 900
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintBefore": "strip",
+   "noteCard": {
+    "present": true,
+    "side": "left",
+    "visible": "visible",
+    "rect": [
+     612,
+     698,
+     892,
+     912
+    ],
+    "pinned": [
+     904,
+     161,
+     1804,
+     750
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 0
+   },
+   "tapeNote": {
+    "present": true,
+    "side": "right",
+    "visible": "visible",
+    "rect": [
+     1207,
+     819,
+     1487,
+     921
+    ],
+    "pinned": [
+     904,
+     161,
+     1804,
+     750
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 0
+   },
+   "tapeOnly": {
+    "tape": {
+     "at": [
+      819,
+      955
+     ],
+     "pinned": [
+      161,
+      750
+     ],
+     "clear": true
+    },
+    "menu": {
+     "at": [
+      766,
+      803
+     ],
+     "pinned": [
+      161,
+      750
+     ],
+     "clear": true
+    },
+    "hint": "collapsed to ?"
+   },
+   "tape": {
+    "read": "110.4cm",
+    "h0": 2.735,
+    "length": 110.367,
+    "drawn": {
+     "w": 898,
+     "h": 540,
+     "litPx": 46448
+    },
+    "benchIndex": {
+     "x": 653,
+     "y": 520,
+     "rgb": [
+      165,
+      189,
+      201
+     ]
+    },
+    "benchTick": {
+     "x": 345,
+     "y": 518,
+     "rgb": [
+      237,
+      249,
+      255
+     ]
+    },
+    "lens": {
+     "opened": {
+      "present": true,
+      "display": "block",
+      "rect": [
+       1191,
+       395,
+       256,
+       256
+      ],
+      "onScreen": true
+     },
+     "closed": {
+      "present": true,
+      "display": "none",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "onScreen": true
+     },
+     "at": [
+      1319,
+      681
+     ]
+    }
+   },
+   "lines": {
+    "404.7": {
+     "line": 404.7,
+     "q": 134.1,
+     "tir": "0"
+    },
+    "435.8": {
+     "line": 435.8,
+     "q": 131.6,
+     "tir": "0"
+    },
+    "546.1": {
+     "line": 546.1,
+     "q": 126.3,
+     "tir": "0"
+    },
+    "579.1": {
+     "line": 579.1,
+     "q": 125.3,
+     "tir": "0"
+    }
+   },
+   "keys": {
+    "from": -25.5,
+    "to": -26,
+    "step": -0.5,
+    "fine": 0.2
+   },
+   "drag": {
+    "from": -25.3,
+    "to": -22.9,
+    "moved": 2.4,
+    "pxPerCm": 3.399
+   },
+   "tir": {
+    "rotation": -6.9,
+    "tir": "1",
+    "q": null,
+    "badge": "TOTAL INTERNAL REFLECTION"
+   },
+   "turnback": {
+    "from": -6.9,
+    "to": -23.9,
+    "q": 126.1,
+    "minusStep": 126.1,
+    "back": 126.1,
+    "plusStep": 126.1
+   },
+   "removed": {
+    "prism": "out",
+    "tir": "0",
+    "q": null,
+    "drawn": {
+     "w": 898,
+     "h": 540,
+     "litPx": 42725
+    },
+    "label": "PRISM: REMOVED"
+   },
+   "lens": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      1430,
+      339,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "probe": {
+     "w": 256,
+     "h": 256,
+     "centre": [
+      255,
+      255,
+      255
+     ],
+     "core": {
+      "lum": 765,
+      "x": 127,
+      "y": 124
+     }
+    },
+    "moved": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      1433,
+      342,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     1558,
+     625
+    ],
+    "q": 126.1
+   },
+   "lensAnywhere": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      1055,
+      10,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     1183,
+     205
+    ]
+   },
+   "atFold": {
+    "canvas": true,
+    "canvas@": [
+     162,
+     702
+    ],
+    "tapeRead": true,
+    "tapeRead@": [
+     868,
+     896
+    ],
+    "pinned@": [
+     161,
+     750
+    ],
+    "view@": [
+     63,
+     1080
+    ],
+    "scroll": {
+     "page": 0,
+     "max": 597,
+     "col": 0,
+     "colMax": 919
+    }
+   },
+   "reach": {
+    "toTapeRead": {
+     "canvas": true,
+     "canvas@": [
+      91,
+      631
+     ],
+     "tapeRead": true,
+     "tapeRead@": [
+      797,
+      825
+     ],
+     "pinned@": [
+      90,
+      679
+     ],
+     "view@": [
+      63,
+      1080
+     ],
+     "scroll": {
+      "page": 71,
+      "max": 597,
+      "col": 0,
+      "colMax": 919
+     }
+    },
+    "toTapeWhole": {
+     "canvas": true,
+     "canvas@": [
+      91,
+      631
+     ],
+     "tape": true,
+     "tape@": [
+      748,
+      884
+     ],
+     "pinned@": [
+      90,
+      679
+     ],
+     "view@": [
+      63,
+      1080
+     ],
+     "scroll": {
+      "page": 71,
+      "max": 597,
+      "col": 0,
+      "colMax": 919
+     }
+    }
+   }
+  },
+  "prism-1440x900": {
+   "first": {
+    "vw": 1440,
+    "vh": 900,
+    "docH": 1868,
+    "header": {
+     "top": 0,
+     "bottom": 63,
+     "left": 0,
+     "right": 1425,
+     "h": 63,
+     "w": 1425
+    },
+    "workspace": {
+     "top": 134,
+     "bottom": 1681,
+     "left": 23,
+     "right": 1402,
+     "h": 1546,
+     "w": 1379
+    },
+    "pinned": {
+     "top": 161,
+     "bottom": 728,
+     "left": 662,
+     "right": 1360,
+     "h": 566,
+     "w": 698
+    },
+    "canvas": {
+     "top": 162,
+     "bottom": 612,
+     "left": 663,
+     "right": 1359,
+     "h": 450,
+     "w": 696
+    },
+    "controls": {
+     "top": 612,
+     "bottom": 659,
+     "left": 663,
+     "right": 1359,
+     "h": 47,
+     "w": 696
+    },
+    "hint": {
+     "top": 659,
+     "bottom": 727,
+     "left": 663,
+     "right": 1359,
+     "h": 67,
+     "w": 696
+    },
+    "menu": {
+     "top": 744,
+     "bottom": 781,
+     "left": 662,
+     "right": 1360,
+     "h": 37,
+     "w": 698
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintDismissed": true,
+   "afterNote": {
+    "vw": 1440,
+    "vh": 900,
+    "docH": 1868,
+    "header": {
+     "top": 0,
+     "bottom": 63,
+     "left": 0,
+     "right": 1425,
+     "h": 63,
+     "w": 1425
+    },
+    "workspace": {
+     "top": 134,
+     "bottom": 1681,
+     "left": 23,
+     "right": 1402,
+     "h": 1546,
+     "w": 1379
+    },
+    "pinned": {
+     "top": 161,
+     "bottom": 660,
+     "left": 662,
+     "right": 1360,
+     "h": 499,
+     "w": 698
+    },
+    "canvas": {
+     "top": 162,
+     "bottom": 612,
+     "left": 663,
+     "right": 1359,
+     "h": 450,
+     "w": 696
+    },
+    "controls": {
+     "top": 612,
+     "bottom": 659,
+     "left": 663,
+     "right": 1359,
+     "h": 47,
+     "w": 696
+    },
+    "hint": null,
+    "menu": {
+     "top": 676,
+     "bottom": 713,
+     "left": 662,
+     "right": 1360,
+     "h": 37,
+     "w": 698
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintBefore": "strip",
+   "noteCard": {
+    "present": true,
+    "side": "left",
+    "visible": "visible",
+    "rect": [
+     370,
+     608,
+     650,
+     822
+    ],
+    "pinned": [
+     662,
+     161,
+     1360,
+     660
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 0
+   },
+   "tapeNote": {
+    "present": true,
+    "side": "right",
+    "visible": "visible",
+    "rect": [
+     897,
+     729,
+     1177,
+     831
+    ],
+    "pinned": [
+     662,
+     161,
+     1360,
+     660
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 0
+   },
+   "tapeOnly": {
+    "tape": {
+     "at": [
+      729,
+      865
+     ],
+     "pinned": [
+      161,
+      660
+     ],
+     "clear": true
+    },
+    "menu": {
+     "at": [
+      676,
+      713
+     ],
+     "pinned": [
+      161,
+      660
+     ],
+     "clear": true
+    },
+    "hint": "collapsed to ?"
+   },
+   "tape": {
+    "read": "110.4cm",
+    "h0": 2.735,
+    "length": 110.367,
+    "drawn": {
+     "w": 696,
+     "h": 450,
+     "litPx": 37615
+    },
+    "benchIndex": {
+     "x": 518,
+     "y": 434,
+     "rgb": [
+      195,
+      210,
+      217
+     ]
+    },
+    "benchTick": {
+     "x": 262,
+     "y": 431,
+     "rgb": [
+      186,
+      200,
+      208
+     ]
+    },
+    "lens": {
+     "opened": {
+      "present": true,
+      "display": "block",
+      "rect": [
+       853,
+       309,
+       256,
+       256
+      ],
+      "onScreen": true
+     },
+     "closed": {
+      "present": true,
+      "display": "none",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "onScreen": true
+     },
+     "at": [
+      981,
+      595
+     ]
+    }
+   },
+   "lines": {
+    "404.7": {
+     "line": 404.7,
+     "q": 134.1,
+     "tir": "0"
+    },
+    "435.8": {
+     "line": 435.8,
+     "q": 131.6,
+     "tir": "0"
+    },
+    "546.1": {
+     "line": 546.1,
+     "q": 126.3,
+     "tir": "0"
+    },
+    "579.1": {
+     "line": 579.1,
+     "q": 125.3,
+     "tir": "0"
+    }
+   },
+   "keys": {
+    "from": -25.5,
+    "to": -26,
+    "step": -0.5,
+    "fine": 0.2
+   },
+   "drag": {
+    "from": -25.3,
+    "to": -22.9,
+    "moved": 2.4,
+    "pxPerCm": 2.833
+   },
+   "tir": {
+    "rotation": -6.9,
+    "tir": "1",
+    "q": null,
+    "badge": "TOTAL INTERNAL REFLECTION"
+   },
+   "turnback": {
+    "from": -6.9,
+    "to": -23.9,
+    "q": 126.1,
+    "minusStep": 126.1,
+    "back": 126.1,
+    "plusStep": 126.1
+   },
+   "removed": {
+    "prism": "out",
+    "tir": "0",
+    "q": null,
+    "drawn": {
+     "w": 696,
+     "h": 450,
+     "litPx": 34831
+    },
+    "label": "PRISM: REMOVED"
+   },
+   "lens": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      1053,
+      262,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "probe": {
+     "w": 256,
+     "h": 256,
+     "centre": [
+      255,
+      255,
+      255
+     ],
+     "core": {
+      "lum": 765,
+      "x": 127,
+      "y": 124
+     }
+    },
+    "moved": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      1056,
+      265,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     1181,
+     548
+    ],
+    "q": 126.1
+   },
+   "lensAnywhere": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      740,
+      10,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     868,
+     198
+    ]
+   },
+   "atFold": {
+    "canvas": true,
+    "canvas@": [
+     162,
+     612
+    ],
+    "tapeRead": true,
+    "tapeRead@": [
+     778,
+     806
+    ],
+    "pinned@": [
+     161,
+     660
+    ],
+    "view@": [
+     63,
+     900
+    ],
+    "scroll": {
+     "page": 0,
+     "max": 968,
+     "col": 0,
+     "colMax": 1029
+    }
+   },
+   "reach": {
+    "toTapeRead": {
+     "canvas": true,
+     "canvas@": [
+      91,
+      541
+     ],
+     "tapeRead": true,
+     "tapeRead@": [
+      707,
+      735
+     ],
+     "pinned@": [
+      90,
+      589
+     ],
+     "view@": [
+      63,
+      900
+     ],
+     "scroll": {
+      "page": 71,
+      "max": 968,
+      "col": 0,
+      "colMax": 1029
+     }
+    },
+    "toTapeWhole": {
+     "canvas": true,
+     "canvas@": [
+      91,
+      541
+     ],
+     "tape": true,
+     "tape@": [
+      658,
+      794
+     ],
+     "pinned@": [
+      90,
+      589
+     ],
+     "view@": [
+      63,
+      900
+     ],
+     "scroll": {
+      "page": 71,
+      "max": 968,
+      "col": 0,
+      "colMax": 1029
+     }
+    }
+   }
+  },
+  "prism-1280x800": {
+   "first": {
+    "vw": 1280,
+    "vh": 800,
+    "docH": 1964,
+    "header": {
+     "top": 0,
+     "bottom": 63,
+     "left": 0,
+     "right": 1265,
+     "h": 63,
+     "w": 1265
+    },
+    "workspace": {
+     "top": 134,
+     "bottom": 1777,
+     "left": 20,
+     "right": 1245,
+     "h": 1642,
+     "w": 1224
+    },
+    "pinned": {
+     "top": 161,
+     "bottom": 696,
+     "left": 591,
+     "right": 1203,
+     "h": 534,
+     "w": 611
+    },
+    "canvas": {
+     "top": 162,
+     "bottom": 562,
+     "left": 592,
+     "right": 1202,
+     "h": 400,
+     "w": 609
+    },
+    "controls": {
+     "top": 562,
+     "bottom": 609,
+     "left": 592,
+     "right": 1202,
+     "h": 47,
+     "w": 609
+    },
+    "hint": {
+     "top": 609,
+     "bottom": 695,
+     "left": 592,
+     "right": 1202,
+     "h": 85,
+     "w": 609
+    },
+    "menu": {
+     "top": 712,
+     "bottom": 749,
+     "left": 591,
+     "right": 1203,
+     "h": 37,
+     "w": 611
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintDismissed": true,
+   "afterNote": {
+    "vw": 1280,
+    "vh": 800,
+    "docH": 1964,
+    "header": {
+     "top": 0,
+     "bottom": 63,
+     "left": 0,
+     "right": 1265,
+     "h": 63,
+     "w": 1265
+    },
+    "workspace": {
+     "top": 134,
+     "bottom": 1777,
+     "left": 20,
+     "right": 1245,
+     "h": 1642,
+     "w": 1224
+    },
+    "pinned": {
+     "top": 161,
+     "bottom": 610,
+     "left": 591,
+     "right": 1203,
+     "h": 449,
+     "w": 611
+    },
+    "canvas": {
+     "top": 162,
+     "bottom": 562,
+     "left": 592,
+     "right": 1202,
+     "h": 400,
+     "w": 609
+    },
+    "controls": {
+     "top": 562,
+     "bottom": 609,
+     "left": 592,
+     "right": 1202,
+     "h": 47,
+     "w": 609
+    },
+    "hint": null,
+    "menu": {
+     "top": 626,
+     "bottom": 663,
+     "left": 591,
+     "right": 1203,
+     "h": 37,
+     "w": 611
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintBefore": "strip",
+   "noteCard": {
+    "present": true,
+    "side": "left",
+    "visible": "visible",
+    "rect": [
+     299,
+     558,
+     579,
+     772
+    ],
+    "pinned": [
+     591,
+     161,
+     1203,
+     610
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 0
+   },
+   "tapeNote": {
+    "present": true,
+    "side": "right",
+    "visible": "visible",
+    "rect": [
+     902,
+     652,
+     1182,
+     754
+    ],
+    "pinned": [
+     591,
+     135,
+     1203,
+     584
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 0
+   },
+   "tapeOnly": {
+    "tape": {
+     "at": [
+      652,
+      788
+     ],
+     "pinned": [
+      135,
+      584
+     ],
+     "clear": true
+    },
+    "menu": {
+     "at": [
+      599,
+      636
+     ],
+     "pinned": [
+      135,
+      584
+     ],
+     "clear": true
+    },
+    "hint": "collapsed to ?"
+   },
+   "tape": {
+    "read": "110.4cm",
+    "h0": 2.735,
+    "length": 110.367,
+    "drawn": {
+     "w": 609,
+     "h": 400,
+     "litPx": 34663
+    },
+    "benchIndex": {
+     "x": 455,
+     "y": 385,
+     "rgb": [
+      191,
+      222,
+      239
+     ]
+    },
+    "benchTick": {
+     "x": 228,
+     "y": 383,
+     "rgb": [
+      230,
+      249,
+      255
+     ]
+    },
+    "lens": {
+     "opened": {
+      "present": true,
+      "display": "block",
+      "rect": [
+       742,
+       261,
+       256,
+       256
+      ],
+      "onScreen": true
+     },
+     "closed": {
+      "present": true,
+      "display": "none",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "onScreen": true
+     },
+     "at": [
+      870,
+      547
+     ]
+    }
+   },
+   "lines": {
+    "404.7": {
+     "line": 404.7,
+     "q": 134.1,
+     "tir": "0"
+    },
+    "435.8": {
+     "line": 435.8,
+     "q": 131.6,
+     "tir": "0"
+    },
+    "546.1": {
+     "line": 546.1,
+     "q": 126.3,
+     "tir": "0"
+    },
+    "579.1": {
+     "line": 579.1,
+     "q": 125.3,
+     "tir": "0"
+    }
+   },
+   "keys": {
+    "from": -25.5,
+    "to": -26,
+    "step": -0.5,
+    "fine": 0.2
+   },
+   "drag": {
+    "from": -25.3,
+    "to": -22.9,
+    "moved": 2.4,
+    "pxPerCm": 2.518
+   },
+   "tir": {
+    "rotation": -6.9,
+    "tir": "1",
+    "q": null,
+    "badge": "TOTAL INTERNAL REFLECTION"
+   },
+   "turnback": {
+    "from": -6.9,
+    "to": -23.9,
+    "q": 126.1,
+    "minusStep": 126.1,
+    "back": 126.1,
+    "plusStep": 126.1
+   },
+   "removed": {
+    "prism": "out",
+    "tir": "0",
+    "q": null,
+    "drawn": {
+     "w": 609,
+     "h": 400,
+     "litPx": 32493
+    },
+    "label": "PRISM: REMOVED"
+   },
+   "lens": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      920,
+      219,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "probe": {
+     "w": 256,
+     "h": 256,
+     "centre": [
+      255,
+      255,
+      255
+     ],
+     "core": {
+      "lum": 765,
+      "x": 127,
+      "y": 124
+     }
+    },
+    "moved": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      923,
+      222,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     1048,
+     505
+    ],
+    "q": 126.1
+   },
+   "lensAnywhere": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      642,
+      10,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     770,
+     194
+    ]
+   },
+   "atFold": {
+    "canvas": true,
+    "canvas@": [
+     162,
+     562
+    ],
+    "tapeRead": true,
+    "tapeRead@": [
+     728,
+     756
+    ],
+    "pinned@": [
+     161,
+     610
+    ],
+    "view@": [
+     63,
+     800
+    ],
+    "scroll": {
+     "page": 0,
+     "max": 1164,
+     "col": 0,
+     "colMax": 1108
+    }
+   },
+   "reach": {
+    "toTapeRead": {
+     "canvas": true,
+     "canvas@": [
+      91,
+      491
+     ],
+     "tapeRead": true,
+     "tapeRead@": [
+      657,
+      685
+     ],
+     "pinned@": [
+      90,
+      539
+     ],
+     "view@": [
+      63,
+      800
+     ],
+     "scroll": {
+      "page": 71,
+      "max": 1164,
+      "col": 0,
+      "colMax": 1108
+     }
+    },
+    "toTapeWhole": {
+     "canvas": true,
+     "canvas@": [
+      91,
+      491
+     ],
+     "tape": true,
+     "tape@": [
+      608,
+      744
+     ],
+     "pinned@": [
+      90,
+      539
+     ],
+     "view@": [
+      63,
+      800
+     ],
+     "scroll": {
+      "page": 71,
+      "max": 1164,
+      "col": 0,
+      "colMax": 1108
+     }
+    }
+   }
+  },
+  "prism-390x844": {
+   "first": {
+    "vw": 390,
+    "vh": 844,
+    "docH": 1043,
+    "header": {
+     "top": 125,
+     "bottom": 188,
+     "left": 0,
+     "right": 390,
+     "h": 63,
+     "w": 390
+    },
+    "workspace": {
+     "top": 128,
+     "bottom": 827,
+     "left": 12,
+     "right": 378,
+     "h": 699,
+     "w": 366
+    },
+    "pinned": {
+     "top": 193,
+     "bottom": 735,
+     "left": 35,
+     "right": 355,
+     "h": 542,
+     "w": 320
+    },
+    "canvas": {
+     "top": 194,
+     "bottom": 494,
+     "left": 36,
+     "right": 354,
+     "h": 300,
+     "w": 318
+    },
+    "controls": {
+     "top": 494,
+     "bottom": 577,
+     "left": 36,
+     "right": 354,
+     "h": 83,
+     "w": 318
+    },
+    "hint": {
+     "top": 577,
+     "bottom": 734,
+     "left": 36,
+     "right": 354,
+     "h": 157,
+     "w": 318
+    },
+    "menu": {
+     "top": 751,
+     "bottom": 788,
+     "left": 35,
+     "right": 355,
+     "h": 37,
+     "w": 320
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintDismissed": true,
+   "afterNote": {
+    "vw": 390,
+    "vh": 844,
+    "docH": 886,
+    "header": {
+     "top": 42,
+     "bottom": 105,
+     "left": 0,
+     "right": 390,
+     "h": 63,
+     "w": 390
+    },
+    "workspace": {
+     "top": 128,
+     "bottom": 670,
+     "left": 12,
+     "right": 378,
+     "h": 542,
+     "w": 366
+    },
+    "pinned": {
+     "top": 193,
+     "bottom": 578,
+     "left": 35,
+     "right": 355,
+     "h": 385,
+     "w": 320
+    },
+    "canvas": {
+     "top": 194,
+     "bottom": 494,
+     "left": 36,
+     "right": 354,
+     "h": 300,
+     "w": 318
+    },
+    "controls": {
+     "top": 494,
+     "bottom": 577,
+     "left": 36,
+     "right": 354,
+     "h": 83,
+     "w": 318
+    },
+    "hint": null,
+    "menu": {
+     "top": 594,
+     "bottom": 631,
+     "left": 35,
+     "right": 355,
+     "h": 37,
+     "w": 320
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintBefore": "strip",
+   "noteCard": {
+    "present": true,
+    "side": "below",
+    "visible": "visible",
+    "rect": [
+     75,
+     548,
+     355,
+     762
+    ],
+    "pinned": [
+     35,
+     151,
+     355,
+     536
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 42
+   },
+   "tapeNote": {
+    "present": true,
+    "side": "below",
+    "visible": "visible",
+    "rect": [
+     75,
+     670,
+     355,
+     772
+    ],
+    "pinned": [
+     35,
+     68,
+     355,
+     453
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 125
+   },
+   "tapeOnly": {
+    "tape": {
+     "at": [
+      522,
+      658
+     ],
+     "pinned": [
+      68,
+      453
+     ],
+     "clear": true
+    },
+    "menu": {
+     "at": [
+      469,
+      506
+     ],
+     "pinned": [
+      68,
+      453
+     ],
+     "clear": true
+    },
+    "hint": "collapsed to ?"
+   },
+   "tape": {
+    "read": "110.4cm",
+    "h0": 2.735,
+    "length": 110.367,
+    "drawn": {
+     "w": 636,
+     "h": 600,
+     "litPx": 102831
+    },
+    "benchIndex": {
+     "x": 271,
+     "y": 288,
+     "rgb": [
+      212,
+      227,
+      234
+     ]
+    },
+    "benchTick": {
+     "x": 102,
+     "y": 287,
+     "rgb": [
+      234,
+      250,
+      255
+     ]
+    },
+    "lens": {
+     "opened": {
+      "present": true,
+      "display": "block",
+      "rect": [
+       47,
+       195,
+       256,
+       256
+      ],
+      "onScreen": true
+     },
+     "closed": {
+      "present": true,
+      "display": "none",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "onScreen": true
+     },
+     "at": [
+      175,
+      481
+     ]
+    }
+   },
+   "lines": {
+    "404.7": {
+     "line": 404.7,
+     "q": 134.1,
+     "tir": "0"
+    },
+    "435.8": {
+     "line": 435.8,
+     "q": 131.6,
+     "tir": "0"
+    },
+    "546.1": {
+     "line": 546.1,
+     "q": 126.3,
+     "tir": "0"
+    },
+    "579.1": {
+     "line": 579.1,
+     "q": 125.3,
+     "tir": "0"
+    }
+   },
+   "keys": {
+    "from": -25.5,
+    "to": -26,
+    "step": -0.5,
+    "fine": 0.2
+   },
+   "drag": {
+    "from": -25.3,
+    "to": -22.9,
+    "moved": 2.4,
+    "pxPerCm": 1.873
+   },
+   "tir": {
+    "rotation": -6.9,
+    "tir": "1",
+    "q": null,
+    "badge": "TOTAL INTERNAL REFLECTION"
+   },
+   "turnback": {
+    "from": -6.9,
+    "to": -23.9,
+    "q": 126.1,
+    "minusStep": 126.1,
+    "back": 126.1,
+    "plusStep": 126.1
+   },
+   "removed": {
+    "prism": "out",
+    "tir": "0",
+    "q": null,
+    "drawn": {
+     "w": 636,
+     "h": 600,
+     "litPx": 98605
+    },
+    "label": "PRISM: REMOVED"
+   },
+   "lens": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      124,
+      164,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "probe": {
+     "w": 256,
+     "h": 256,
+     "centre": [
+      255,
+      255,
+      255
+     ],
+     "core": {
+      "lum": 765,
+      "x": 127,
+      "y": 119
+     }
+    },
+    "moved": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      124,
+      167,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     307,
+     450
+    ],
+    "q": 126.1
+   },
+   "lensAnywhere": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      10,
+      10,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     100,
+     219
+    ]
+   },
+   "atFold": {
+    "canvas": true,
+    "canvas@": [
+     194,
+     494
+    ],
+    "tapeRead": true,
+    "tapeRead@": [
+     696,
+     724
+    ],
+    "pinned@": [
+     193,
+     578
+    ],
+    "view@": [
+     63,
+     844
+    ],
+    "scroll": {
+     "page": 0,
+     "max": 178,
+     "col": 0,
+     "colMax": 0
+    }
+   },
+   "reach": {
+    "toTapeRead": {
+     "canvas": true,
+     "canvas@": [
+      129,
+      429
+     ],
+     "tapeRead": true,
+     "tapeRead@": [
+      631,
+      659
+     ],
+     "pinned@": [
+      128,
+      513
+     ],
+     "view@": [
+      63,
+      844
+     ],
+     "scroll": {
+      "page": 65,
+      "max": 178,
+      "col": 0,
+      "colMax": 0
+     }
+    },
+    "toTapeWhole": {
+     "canvas": true,
+     "canvas@": [
+      129,
+      429
+     ],
+     "tape": true,
+     "tape@": [
+      582,
+      718
+     ],
+     "pinned@": [
+      128,
+      513
+     ],
+     "view@": [
+      63,
+      844
+     ],
+     "scroll": {
+      "page": 65,
+      "max": 178,
+      "col": 0,
+      "colMax": 0
+     }
+    }
+   }
+  },
+  "prism-375x667": {
+   "first": {
+    "vw": 375,
+    "vh": 667,
+    "docH": 1028,
+    "header": {
+     "top": 356,
+     "bottom": 419,
+     "left": 0,
+     "right": 375,
+     "h": 63,
+     "w": 375
+    },
+    "workspace": {
+     "top": 128,
+     "bottom": 811,
+     "left": 12,
+     "right": 363,
+     "h": 683,
+     "w": 351
+    },
+    "pinned": {
+     "top": 262,
+     "bottom": 788,
+     "left": 35,
+     "right": 340,
+     "h": 526,
+     "w": 305
+    },
+    "canvas": {
+     "top": 263,
+     "bottom": 530,
+     "left": 36,
+     "right": 339,
+     "h": 267,
+     "w": 303
+    },
+    "controls": {
+     "top": 530,
+     "bottom": 613,
+     "left": 36,
+     "right": 339,
+     "h": 83,
+     "w": 303
+    },
+    "hint": {
+     "top": 613,
+     "bottom": 787,
+     "left": 36,
+     "right": 339,
+     "h": 175,
+     "w": 303
+    },
+    "menu": {
+     "top": 735,
+     "bottom": 772,
+     "left": 35,
+     "right": 340,
+     "h": 37,
+     "w": 305
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintDismissed": true,
+   "afterNote": {
+    "vw": 375,
+    "vh": 667,
+    "docH": 853,
+    "header": {
+     "top": 182,
+     "bottom": 245,
+     "left": 0,
+     "right": 375,
+     "h": 63,
+     "w": 375
+    },
+    "workspace": {
+     "top": 128,
+     "bottom": 637,
+     "left": 12,
+     "right": 363,
+     "h": 509,
+     "w": 351
+    },
+    "pinned": {
+     "top": 245,
+     "bottom": 597,
+     "left": 35,
+     "right": 340,
+     "h": 352,
+     "w": 305
+    },
+    "canvas": {
+     "top": 246,
+     "bottom": 513,
+     "left": 36,
+     "right": 339,
+     "h": 267,
+     "w": 303
+    },
+    "controls": {
+     "top": 513,
+     "bottom": 596,
+     "left": 36,
+     "right": 339,
+     "h": 83,
+     "w": 303
+    },
+    "hint": null,
+    "menu": {
+     "top": 561,
+     "bottom": 598,
+     "left": 35,
+     "right": 340,
+     "h": 37,
+     "w": 305
+    },
+    "tape": null,
+    "tapeRead": null
+   },
+   "hintBefore": "strip",
+   "noteCard": {
+    "present": true,
+    "side": "below",
+    "visible": "visible",
+    "rect": [
+     60,
+     427,
+     340,
+     641
+    ],
+    "pinned": [
+     35,
+     63,
+     340,
+     415
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 182
+   },
+   "tapeNote": {
+    "present": true,
+    "side": "below",
+    "visible": "visible",
+    "rect": [
+     60,
+     563,
+     340,
+     659
+    ],
+    "pinned": [
+     35,
+     63,
+     340,
+     415
+    ],
+    "onScreen": true,
+    "overlapsApparatus": false,
+    "scrollY": 199
+   },
+   "tapeOnly": {
+    "tape": {
+     "at": [
+      415,
+      551
+     ],
+     "pinned": [
+      63,
+      415
+     ],
+     "clear": true
+    },
+    "menu": {
+     "at": [
+      362,
+      399
+     ],
+     "pinned": [
+      63,
+      415
+     ],
+     "clear": false
+    },
+    "hint": "collapsed to ?"
+   },
+   "tape": {
+    "read": "110.4cm",
+    "h0": 2.735,
+    "length": 110.367,
+    "drawn": {
+     "w": 606,
+     "h": 534,
+     "litPx": 101289
+    },
+    "benchIndex": {
+     "x": 252,
+     "y": 257,
+     "rgb": [
+      202,
+      227,
+      240
+     ]
+    },
+    "benchTick": {
+     "x": 101,
+     "y": 256,
+     "rgb": [
+      215,
+      230,
+      237
+     ]
+    },
+    "lens": {
+     "opened": {
+      "present": true,
+      "display": "block",
+      "rect": [
+       42,
+       101,
+       256,
+       256
+      ],
+      "onScreen": true
+     },
+     "closed": {
+      "present": true,
+      "display": "none",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "onScreen": true
+     },
+     "at": [
+      170,
+      387
+     ]
+    }
+   },
+   "lines": {
+    "404.7": {
+     "line": 404.7,
+     "q": 134.1,
+     "tir": "0"
+    },
+    "435.8": {
+     "line": 435.8,
+     "q": 131.6,
+     "tir": "0"
+    },
+    "546.1": {
+     "line": 546.1,
+     "q": 126.3,
+     "tir": "0"
+    },
+    "579.1": {
+     "line": 579.1,
+     "q": 125.3,
+     "tir": "0"
+    }
+   },
+   "keys": {
+    "from": -25.5,
+    "to": -26,
+    "step": -0.5,
+    "fine": 0.2
+   },
+   "drag": {
+    "from": -25.3,
+    "to": -22.9,
+    "moved": 2.4,
+    "pxPerCm": 1.68
+   },
+   "tir": {
+    "rotation": -6.9,
+    "tir": "1",
+    "q": null,
+    "badge": "TOTAL INTERNAL REFLECTION"
+   },
+   "turnback": {
+    "from": -6.9,
+    "to": -23.9,
+    "q": 126.1,
+    "minusStep": 126.1,
+    "back": 126.1,
+    "plusStep": 126.1
+   },
+   "removed": {
+    "prism": "out",
+    "tir": "0",
+    "q": null,
+    "drawn": {
+     "w": 606,
+     "h": 534,
+     "litPx": 97674
+    },
+    "label": "PRISM: REMOVED"
+   },
+   "lens": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      109,
+      136,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "probe": {
+     "w": 256,
+     "h": 256,
+     "centre": [
+      255,
+      255,
+      255
+     ],
+     "core": {
+      "lum": 765,
+      "x": 127,
+      "y": 119
+     }
+    },
+    "moved": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      109,
+      139,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     288,
+     422
+    ],
+    "q": 126.1
+   },
+   "lensAnywhere": {
+    "opened": {
+     "present": true,
+     "display": "block",
+     "rect": [
+      10,
+      10,
+      256,
+      256
+     ],
+     "onScreen": true
+    },
+    "closed": {
+     "present": true,
+     "display": "none",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "onScreen": true
+    },
+    "at": [
+     103,
+     215
+    ]
+   },
+   "atFold": {
+    "canvas": true,
+    "canvas@": [
+     194,
+     461
+    ],
+    "tapeRead": false,
+    "tapeRead@": [
+     663,
+     691
+    ],
+    "pinned@": [
+     193,
+     545
+    ],
+    "view@": [
+     63,
+     667
+    ],
+    "scroll": {
+     "page": 0,
+     "max": 322,
+     "col": 0,
+     "colMax": 0
+    }
+   },
+   "reach": {
+    "toTapeRead": {
+     "canvas": true,
+     "canvas@": [
+      129,
+      396
+     ],
+     "tapeRead": true,
+     "tapeRead@": [
+      598,
+      626
+     ],
+     "pinned@": [
+      128,
+      480
+     ],
+     "view@": [
+      63,
+      667
+     ],
+     "scroll": {
+      "page": 65,
+      "max": 322,
+      "col": 0,
+      "colMax": 0
+     }
+    },
+    "toTapeWhole": {
+     "canvas": true,
+     "canvas@": [
+      111,
+      378
+     ],
+     "tape": true,
+     "tape@": [
+      531,
+      667
+     ],
+     "pinned@": [
+      110,
+      462
+     ],
+     "view@": [
+      63,
+      667
+     ],
+     "scroll": {
+      "page": 83,
+      "max": 322,
+      "col": 0,
+      "colMax": 0
+     }
+    }
+   }
+  }
+ },
+ "errs": []
+}

@@ -11,9 +11,10 @@
 // file must give its <h3> the same id. `short` is an optional label for the
 // page's sidebar when the heading itself is too long to sit there. `group`
 // is an optional label for a run of subsections that belong together (the
-// worked examples, by experiment): the page prints it where it changes, in
-// the sidebar and the body. Numbering still counts the flat list, so a
-// group never renumbers a subsection or moves an anchor.
+// worked examples, by experiment, then the four method stages): the page
+// prints it where it changes, in the sidebar and the body. Numbering still
+// counts the flat list, so a group never renumbers a subsection or moves an
+// anchor.
 export const guideSections = [
   {
     slug: 'measurement',
@@ -96,10 +97,19 @@ export const guideSections = [
     blurb:
       'Real readings taken all the way through — table, graph, gradient, and a result with its uncertainty — using the methods of the sections before.',
     subsections: [
-      { id: 'worked-example', title: 'Worked example: a pendulum’s T² against L', group: 'Pendulum' },
-      { id: 'two-stage-fits', title: 'When one straight line is not enough', group: 'Pendulum' },
-      { id: 'two-minima', title: 'Two minima, and an answer that must be a whole number', group: 'Microwave optics' },
-      { id: 'straight-and-wrong', title: 'When a straight line is wrong: frustrated total internal reflection', group: 'Microwave optics' },
+      { id: 'worked-example', title: 'Pendulum (A)', group: 'Pendulum' },
+      { id: 'two-stage-fits', title: 'Pendulum (B)', group: 'Pendulum' },
+      { id: 'two-minima', title: 'Microwave Optics (A)', group: 'Microwave Optics' },
+      { id: 'straight-and-wrong', title: 'Microwave Optics (B)', group: 'Microwave Optics' },
+      { id: 'hidden-zero', title: 'Refraction in a glass disk (A)', group: 'Refraction in a glass disk' },
+      { id: 'minimum-window', title: 'Refraction in a glass disk (B)', group: 'Refraction in a glass disk' },
+      // The four stages, moved here from the dispersion experiment's problem
+      // pane: method belongs in the guide, not in the shell that poses the
+      // task. They follow the examples, so 5.1-5.6 keep their numbers.
+      { id: 'worked-measurement', title: 'Measurement', group: 'Method' },
+      { id: 'worked-data', title: 'Data', group: 'Method' },
+      { id: 'worked-plotting', title: 'Plotting', group: 'Method' },
+      { id: 'worked-data-analysis', title: 'Data Analysis', group: 'Method' },
     ],
   },
 ];
